@@ -184,7 +184,7 @@
                             <i class="bi bi-tags"></i>
                             <span>Kategori PC</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('computers.index') }}" class="nav-link {{ request()->routeIs('computers.*') ? 'active' : '' }}">
                             <i class="bi bi-pc"></i>
                             <span>Unit PC</span>
                         </a>
@@ -250,7 +250,7 @@
                             <i class="bi bi-tags"></i>
                             <span>Kategori PC</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('computers.index') }}" class="nav-link {{ request()->routeIs('computers.*') ? 'active' : '' }}">
                             <i class="bi bi-pc"></i>
                             <span>Unit PC</span>
                         </a>

@@ -22,9 +22,9 @@ class Computer extends Model
         'pc_category_id' => 'integer',
     ];
 
-    public function pcCategory(): BelongsTo
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(PcCategory::class);
+        return $this->belongsTo(PcCategory::class, 'pc_category_id');
     }
 
     public function billingSessions(): HasMany

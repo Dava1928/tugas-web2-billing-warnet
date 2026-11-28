@@ -19,7 +19,7 @@ class DashboardController extends Controller
             ->whereDate('created_at', today())
             ->sum('grand_total');
 
-        $computers = Computer::with('pcCategory')
+        $computers = Computer::with('category')
             ->orderBy('pc_number')
             ->get();
 

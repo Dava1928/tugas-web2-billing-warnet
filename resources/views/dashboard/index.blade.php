@@ -118,13 +118,13 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge {{ str_contains(strtolower($computer->pcCategory->name ?? ''), 'vip') ? 'bg-warning text-dark' : 'bg-secondary' }}">
-                                        {{ $computer->pcCategory->name ?? '-' }}
+                                    <span class="badge {{ str_contains(strtolower($computer->category->name ?? ''), 'vip') ? 'bg-warning text-dark' : 'bg-secondary' }}">
+                                        {{ $computer->category->name ?? '-' }}
                                     </span>
                                 </td>
                                 <td class="text-muted small">{{ $computer->specs ?? '-' }}</td>
                                 <td class="fw-semibold">
-                                    Rp {{ number_format($computer->pcCategory->hourly_rate ?? 0, 0, ',', '.') }}
+                                    Rp {{ number_format($computer->category->hourly_rate ?? 0, 0, ',', '.') }}
                                 </td>
                                 <td class="text-center pe-4">
                                     @if($computer->status === 'available')
