@@ -188,7 +188,7 @@
                             <i class="bi bi-pc"></i>
                             <span>Unit PC</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('billing-packages.index') }}" class="nav-link {{ request()->routeIs('billing-packages.*') ? 'active' : '' }}">
                             <i class="bi bi-box-seam"></i>
                             <span>Paket Billing</span>
                         </a>
@@ -254,7 +254,7 @@
                             <i class="bi bi-pc"></i>
                             <span>Unit PC</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('billing-packages.index') }}" class="nav-link {{ request()->routeIs('billing-packages.*') ? 'active' : '' }}">
                             <i class="bi bi-box-seam"></i>
                             <span>Paket Billing</span>
                         </a>

@@ -26,9 +26,14 @@ class BillingPackage extends Model
         'is_active' => 'boolean',
     ];
 
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(PcCategory::class, 'pc_category_id');
+    }
+
     public function pcCategory(): BelongsTo
     {
-        return $this->belongsTo(PcCategory::class);
+        return $this->belongsTo(PcCategory::class, 'pc_category_id');
     }
 
     public function billingSessions(): HasMany
