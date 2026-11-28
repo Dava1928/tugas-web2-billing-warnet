@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PcCategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,9 +24,8 @@ Route::middleware('auth')->group(function () {
     // Route::middleware(['role:admin,operator'])->group(function () {
     //     ...
     // });
+});
 
-    // Route khusus Admin (akan diisi pada tahap berikutnya)
-    // Route::middleware(['role:admin'])->group(function () {
-    //     ...
-    // });
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('pc-categories', PcCategoryController::class)->except(['show']);
 });

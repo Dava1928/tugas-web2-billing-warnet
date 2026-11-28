@@ -180,7 +180,7 @@
                 @if(auth()->user()->role === 'admin')
                     <div class="sidebar-section-title">Manajemen Admin</div>
                     <nav class="nav flex-column">
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('pc-categories.index') }}" class="nav-link {{ request()->routeIs('pc-categories.*') ? 'active' : '' }}">
                             <i class="bi bi-tags"></i>
                             <span>Kategori PC</span>
                         </a>
@@ -246,7 +246,7 @@
                 @if(auth()->user()->role === 'admin')
                     <div class="sidebar-section-title">Manajemen Admin</div>
                     <nav class="nav flex-column">
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('pc-categories.index') }}" class="nav-link {{ request()->routeIs('pc-categories.*') ? 'active' : '' }}">
                             <i class="bi bi-tags"></i>
                             <span>Kategori PC</span>
                         </a>
