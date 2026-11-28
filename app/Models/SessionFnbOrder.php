@@ -16,6 +16,7 @@ class SessionFnbOrder extends Model
         'quantity',
         'unit_price',
         'subtotal',
+        'order_status',
     ];
 
     protected $casts = [

@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Akun User (Admin & Operator)
+        // 1. Akun User (Admin, Operator, & Member)
         User::create([
             'name' => 'Admin Warnet',
             'email' => 'admin@warnet.test',
@@ -37,16 +37,27 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password'),
         ]);
 
+        User::create([
+            'name' => 'Dava Member',
+            'email' => 'member@warnet.test',
+            'phone' => '081234567890',
+            'role' => 'member',
+            'email_verified_at' => now(),
+            'password' => Hash::make('password'),
+        ]);
+
         // 2. Kategori PC
         $reguler = PcCategory::create([
             'name' => 'Reguler',
             'hourly_rate' => 5000,
+            'member_hourly_rate' => 4000,
             'description' => 'PC gaming standar untuk game online populer, browsing, dan tugas.',
         ]);
 
         $vip = PcCategory::create([
             'name' => 'VIP 240Hz',
             'hourly_rate' => 8000,
+            'member_hourly_rate' => 7000,
             'description' => 'PC gaming performa tinggi dengan monitor 240Hz dan gear esports.',
         ]);
 

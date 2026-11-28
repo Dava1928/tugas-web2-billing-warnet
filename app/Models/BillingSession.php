@@ -15,6 +15,7 @@ class BillingSession extends Model
         'invoice_code',
         'computer_id',
         'user_id',
+        'member_id',
         'billing_package_id',
         'customer_name',
         'billing_type',
@@ -31,6 +32,7 @@ class BillingSession extends Model
     protected $casts = [
         'computer_id' => 'integer',
         'user_id' => 'integer',
+        'member_id' => 'integer',
         'billing_package_id' => 'integer',
         'start_time' => 'datetime',
         'end_time' => 'datetime',
@@ -48,6 +50,11 @@ class BillingSession extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function member(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'member_id');
     }
 
     public function billingPackage(): BelongsTo

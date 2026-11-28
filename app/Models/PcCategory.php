@@ -13,11 +13,13 @@ class PcCategory extends Model
     protected $fillable = [
         'name',
         'hourly_rate',
+        'member_hourly_rate',
         'description',
     ];
 
     protected $casts = [
         'hourly_rate' => 'integer',
+        'member_hourly_rate' => 'integer',
     ];
 
     public function computers(): HasMany

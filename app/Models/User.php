@@ -22,6 +22,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'role',
         'password',
     ];
@@ -52,5 +53,10 @@ class User extends Authenticatable
     public function billingSessions(): HasMany
     {
         return $this->hasMany(BillingSession::class);
+    }
+
+    public function memberSessions(): HasMany
+    {
+        return $this->hasMany(BillingSession::class, 'member_id');
     }
 }
