@@ -52,6 +52,11 @@ class BillingSession extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function operator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
     public function member(): BelongsTo
     {
         return $this->belongsTo(User::class, 'member_id');
@@ -62,8 +67,33 @@ class BillingSession extends Model
         return $this->belongsTo(BillingPackage::class);
     }
 
+    public function package(): BelongsTo
+    {
+        return $this->belongsTo(BillingPackage::class, 'billing_package_id');
+    }
+
     public function sessionFnbOrders(): HasMany
     {
-        return $this->hasMany(SessionFnbOrder::class);
+        return $this->hasMany(SessionFnbOrder::class, 'billing_session_id');
+    }
+
+    public function fnbOrders(): HasMany
+    {
+        return $this->hasMany(SessionFnbOrder::class, 'billing_session_id');
+    }
+
+    public function getAppliedHourlyRateAttribute(): int
+    {
+        $category = $this->computer?->category;
+
+        if (! $category) {
+            return 0;
+        }
+
+        if ($this->member_id !== null && $category->member_hourly_rate !== null) {
+            return (int) $category->member_hourly_rate;
+        }
+
+        return (int) ($category->hourly_rate ?? 0);
     }
 }

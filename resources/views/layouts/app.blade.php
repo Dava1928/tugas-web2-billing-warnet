@@ -182,7 +182,7 @@
                     </a>
 
                     @if(in_array($currentRole, ['admin', 'operator']))
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('billing.index') }}" class="nav-link {{ request()->routeIs('billing.*') ? 'active' : '' }}">
                             <i class="bi bi-display"></i>
                             <span>Billing &amp; Monitor PC</span>
                         </a>
@@ -261,7 +261,7 @@
                     </a>
 
                     @if(in_array($currentRole, ['admin', 'operator']))
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('billing.index') }}" class="nav-link {{ request()->routeIs('billing.*') ? 'active' : '' }}">
                             <i class="bi bi-display"></i>
                             <span>Billing &amp; Monitor PC</span>
                         </a>

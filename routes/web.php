@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BillingPackageController;
 use App\Http\Controllers\ComputerController;
 use App\Http\Controllers\DashboardController;
@@ -35,6 +36,10 @@ Route::middleware('auth')->group(function () {
 // Route untuk Admin & Operator
 Route::middleware(['auth', 'role:admin,operator'])->group(function () {
     Route::resource('members', MemberController::class)->except(['show', 'destroy']);
+    Route::get('/billing', [BillingController::class, 'index'])->name('billing.index');
+    Route::post('/billing/start', [BillingController::class, 'startSession'])->name('billing.start');
+    Route::get('/billing/{session}', [BillingController::class, 'show'])->name('billing.show');
+    Route::post('/billing/{session}/checkout', [BillingController::class, 'checkout'])->name('billing.checkout');
 });
 
 // Route khusus Admin

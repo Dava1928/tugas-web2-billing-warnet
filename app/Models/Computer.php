@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Computer extends Model
 {
@@ -29,6 +30,12 @@ class Computer extends Model
 
     public function billingSessions(): HasMany
     {
-        return $this->hasMany(BillingSession::class);
+        return $this->hasMany(BillingSession::class, 'computer_id');
+    }
+
+    public function activeSession(): HasOne
+    {
+        return $this->hasOne(BillingSession::class, 'computer_id')
+            ->where('session_status', 'active');
     }
 }
