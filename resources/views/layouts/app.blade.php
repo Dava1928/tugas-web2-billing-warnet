@@ -192,7 +192,7 @@
                             <i class="bi bi-box-seam"></i>
                             <span>Paket Billing</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('fnb-items.index') }}" class="nav-link {{ request()->routeIs('fnb-items.*') ? 'active' : '' }}">
                             <i class="bi bi-cup-hot"></i>
                             <span>Menu F&amp;B</span>
                         </a>
@@ -258,7 +258,7 @@
                             <i class="bi bi-box-seam"></i>
                             <span>Paket Billing</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('fnb-items.index') }}" class="nav-link {{ request()->routeIs('fnb-items.*') ? 'active' : '' }}">
                             <i class="bi bi-cup-hot"></i>
                             <span>Menu F&amp;B</span>
                         </a>

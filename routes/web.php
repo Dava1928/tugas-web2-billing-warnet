@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BillingPackageController;
 use App\Http\Controllers\ComputerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FnbItemController;
 use App\Http\Controllers\PcCategoryController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,4 +36,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::patch('billing-packages/{billing_package}/toggle', [BillingPackageController::class, 'toggleStatus'])
         ->name('billing-packages.toggle');
     Route::resource('billing-packages', BillingPackageController::class)->except(['show']);
+
+    Route::resource('fnb-items', FnbItemController::class)->except(['show']);
 });
