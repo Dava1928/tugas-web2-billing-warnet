@@ -151,6 +151,15 @@
     @stack('styles')
 </head>
 <body>
+    @php
+        $currentRole = auth()->user()->role;
+        $roleBadgeClass = match($currentRole) {
+            'admin' => 'bg-danger',
+            'operator' => 'bg-info text-dark',
+            default => 'bg-success',
+        };
+    @endphp
+
     <div class="app-wrapper">
         <!-- Sidebar Desktop -->
         <aside class="sidebar sidebar-desktop">
@@ -171,13 +180,26 @@
                         <i class="bi bi-speedometer2"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="#" class="nav-link">
-                        <i class="bi bi-display"></i>
-                        <span>Billing &amp; Monitor PC</span>
-                    </a>
+
+                    @if(in_array($currentRole, ['admin', 'operator']))
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-display"></i>
+                            <span>Billing &amp; Monitor PC</span>
+                        </a>
+                    @endif
                 </nav>
 
-                @if(auth()->user()->role === 'admin')
+                @if(in_array($currentRole, ['admin', 'operator']))
+                    <div class="sidebar-section-title">Operasional &amp; Member</div>
+                    <nav class="nav flex-column">
+                        <a href="{{ route('members.index') }}" class="nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}">
+                            <i class="bi bi-person-badge"></i>
+                            <span>Data Member</span>
+                        </a>
+                    </nav>
+                @endif
+
+                @if($currentRole === 'admin')
                     <div class="sidebar-section-title">Manajemen Admin</div>
                     <nav class="nav flex-column">
                         <a href="{{ route('pc-categories.index') }}" class="nav-link {{ request()->routeIs('pc-categories.*') ? 'active' : '' }}">
@@ -196,7 +218,7 @@
                             <i class="bi bi-cup-hot"></i>
                             <span>Menu F&amp;B</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('operators.index') }}" class="nav-link {{ request()->routeIs('operators.*') ? 'active' : '' }}">
                             <i class="bi bi-people"></i>
                             <span>Kelola Operator</span>
                         </a>
@@ -211,7 +233,7 @@
             <div class="p-3 border-top border-secondary border-opacity-25">
                 <div class="d-flex align-items-center gap-2 text-secondary small">
                     <i class="bi bi-shield-check text-info"></i>
-                    <span>Akses: <strong class="text-white text-uppercase">{{ auth()->user()->role }}</strong></span>
+                    <span>Akses: <strong class="text-white text-uppercase">{{ $currentRole }}</strong></span>
                 </div>
             </div>
         </aside>
@@ -237,13 +259,26 @@
                         <i class="bi bi-speedometer2"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="#" class="nav-link">
-                        <i class="bi bi-display"></i>
-                        <span>Billing &amp; Monitor PC</span>
-                    </a>
+
+                    @if(in_array($currentRole, ['admin', 'operator']))
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-display"></i>
+                            <span>Billing &amp; Monitor PC</span>
+                        </a>
+                    @endif
                 </nav>
 
-                @if(auth()->user()->role === 'admin')
+                @if(in_array($currentRole, ['admin', 'operator']))
+                    <div class="sidebar-section-title">Operasional &amp; Member</div>
+                    <nav class="nav flex-column">
+                        <a href="{{ route('members.index') }}" class="nav-link {{ request()->routeIs('members.*') ? 'active' : '' }}">
+                            <i class="bi bi-person-badge"></i>
+                            <span>Data Member</span>
+                        </a>
+                    </nav>
+                @endif
+
+                @if($currentRole === 'admin')
                     <div class="sidebar-section-title">Manajemen Admin</div>
                     <nav class="nav flex-column">
                         <a href="{{ route('pc-categories.index') }}" class="nav-link {{ request()->routeIs('pc-categories.*') ? 'active' : '' }}">
@@ -262,7 +297,7 @@
                             <i class="bi bi-cup-hot"></i>
                             <span>Menu F&amp;B</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('operators.index') }}" class="nav-link {{ request()->routeIs('operators.*') ? 'active' : '' }}">
                             <i class="bi bi-people"></i>
                             <span>Kelola Operator</span>
                         </a>
@@ -290,14 +325,14 @@
 
                 <div class="d-flex align-items-center gap-3">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="text-end d-none sm-block d-sm-block">
+                        <div class="text-end d-none d-sm-block">
                             <div class="fw-semibold text-dark small lh-sm">{{ auth()->user()->name }}</div>
-                            <span class="badge {{ auth()->user()->role === 'admin' ? 'bg-danger' : 'bg-info text-dark' }} text-uppercase" style="font-size: 0.68rem;">
-                                {{ auth()->user()->role === 'admin' ? 'ADMIN' : 'OPERATOR' }}
+                            <span class="badge {{ $roleBadgeClass }} text-uppercase" style="font-size: 0.68rem;">
+                                {{ $currentRole }}
                             </span>
                         </div>
-                        <span class="badge {{ auth()->user()->role === 'admin' ? 'bg-danger' : 'bg-info text-dark' }} text-uppercase d-sm-none">
-                            {{ auth()->user()->role === 'admin' ? 'ADMIN' : 'OPERATOR' }}
+                        <span class="badge {{ $roleBadgeClass }} text-uppercase d-sm-none">
+                            {{ $currentRole }}
                         </span>
                     </div>
 

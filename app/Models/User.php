@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -11,11 +9,10 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * Atribut yang dapat diisi secara massal.
      *
      * @var list<string>
      */
@@ -23,12 +20,12 @@ class User extends Authenticatable
         'name',
         'email',
         'phone',
-        'role',
         'password',
+        'role',
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * Atribut yang disembunyikan saat serialisasi.
      *
      * @var list<string>
      */
@@ -38,7 +35,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * Casting tipe data atribut.
      *
      * @return array<string, string>
      */
@@ -50,11 +47,17 @@ class User extends Authenticatable
         ];
     }
 
-    public function billingSessions(): HasMany
+    /**
+     * Relasi sesi billing yang ditangani oleh user (admin/operator).
+     */
+    public function operatedSessions(): HasMany
     {
-        return $this->hasMany(BillingSession::class);
+        return $this->hasMany(BillingSession::class, 'user_id');
     }
 
+    /**
+     * Relasi sesi billing milik user sebagai pelanggan member.
+     */
     public function memberSessions(): HasMany
     {
         return $this->hasMany(BillingSession::class, 'member_id');

@@ -144,7 +144,14 @@
                 </button>
             </form>
 
-            <div class="demo-account-box p-3 mt-4">
+            <div class="text-center small text-muted mt-3">
+                Belum punya akun member?
+                <a href="{{ route('register') }}" class="text-decoration-none fw-semibold">
+                    Daftar Akun Baru
+                </a>
+            </div>
+
+            <div class="demo-account-box p-3 mt-3">
                 <div class="d-flex align-items-center gap-2 fw-semibold small text-dark mb-2">
                     <i class="bi bi-info-circle-fill text-primary"></i>
                     <span>Informasi Akun Demo</span>
