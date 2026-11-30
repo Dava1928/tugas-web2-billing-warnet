@@ -47,13 +47,13 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="ps-4" style="width: 60px;">No</th>
+                            <th class="ps-4">No</th>
                             <th>Nama Operator</th>
                             <th>Email</th>
                             <th>Nomor Telepon</th>
                             <th class="text-center">Total Sesi Ditangani</th>
                             <th>Terdaftar Sejak</th>
-                            <th class="text-end pe-4" style="width: 170px;">Aksi</th>
+                            <th class="text-end pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>

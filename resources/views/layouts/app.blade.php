@@ -169,7 +169,7 @@
                 </span>
                 <div>
                     <div class="fw-bold lh-sm fs-6">NETZONE BILLING</div>
-                    <small class="text-info" style="font-size: 0.72rem;">Esports &amp; Warnet System</small>
+                    <small class="text-info">Esports &amp; Warnet System</small>
                 </div>
             </a>
 
@@ -247,7 +247,7 @@
                     </span>
                     <div>
                         <div class="fw-bold lh-sm fs-6">NETZONE BILLING</div>
-                        <small class="text-info" style="font-size: 0.72rem;">Esports &amp; Warnet System</small>
+                        <small class="text-info">Esports &amp; Warnet System</small>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
@@ -327,7 +327,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <div class="text-end d-none d-sm-block">
                             <div class="fw-semibold text-dark small lh-sm">{{ auth()->user()->name }}</div>
-                            <span class="badge {{ $roleBadgeClass }} text-uppercase" style="font-size: 0.68rem;">
+                            <span class="badge {{ $roleBadgeClass }} text-uppercase">
                                 {{ $currentRole }}
                             </span>
                         </div>

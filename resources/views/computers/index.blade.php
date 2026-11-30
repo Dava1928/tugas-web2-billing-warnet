@@ -65,12 +65,12 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="ps-4" style="width: 60px;">No</th>
+                            <th class="ps-4">No</th>
                             <th>Nomor PC</th>
                             <th>Kategori &amp; Tarif/Jam</th>
                             <th>Spesifikasi Hardware</th>
                             <th class="text-center">Status</th>
-                            <th class="text-center pe-4" style="width: 170px;">Aksi</th>
+                            <th class="text-center pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -91,7 +91,7 @@
                                         Rp {{ number_format($computer->category->hourly_rate ?? 0, 0, ',', '.') }} / jam
                                     </small>
                                 </td>
-                                <td class="text-muted small" style="max-width: 340px;">
+                                <td class="text-muted small">
                                     {{ $computer->specs ?: '-' }}
                                 </td>
                                 <td class="text-center">

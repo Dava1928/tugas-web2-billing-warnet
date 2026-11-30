@@ -24,14 +24,14 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="ps-4" style="width: 60px;">No</th>
+                            <th class="ps-4">No</th>
                             <th>Nama Kategori</th>
                             <th>Tarif Reguler</th>
                             <th>Tarif Member</th>
                             <th class="text-center">Jumlah PC</th>
                             <th class="text-center">Jumlah Paket</th>
                             <th>Deskripsi</th>
-                            <th class="text-center pe-4" style="width: 170px;">Aksi</th>
+                            <th class="text-center pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -83,7 +83,7 @@
                                         {{ $category->billing_packages_count }} Paket
                                     </span>
                                 </td>
-                                <td class="text-muted small" style="max-width: 260px;">
+                                <td class="text-muted small">
                                     {{ $category->description ?: '-' }}
                                 </td>
                                 <td class="text-center pe-4">

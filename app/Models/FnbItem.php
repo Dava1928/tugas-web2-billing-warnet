@@ -26,4 +26,9 @@ class FnbItem extends Model
     {
         return $this->hasMany(SessionFnbOrder::class);
     }
+
+    public function sessionOrders(): HasMany
+    {
+        return $this->hasMany(SessionFnbOrder::class);
+    }
 }

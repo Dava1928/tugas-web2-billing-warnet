@@ -64,13 +64,13 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="ps-4" style="width: 55px;">No</th>
+                            <th class="ps-4">No</th>
                             <th>Nama Paket</th>
                             <th>Kategori PC</th>
                             <th>Durasi</th>
                             <th>Harga Paket</th>
-                            <th class="text-center" style="width: 130px;">Status</th>
-                            <th class="text-center pe-4" style="width: 170px;">Aksi</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -132,11 +132,11 @@
                                             title="{{ $package->is_active ? 'Klik untuk Nonaktifkan' : 'Klik untuk Aktifkan' }}"
                                         >
                                             @if($package->is_active)
-                                                <span class="badge rounded-pill bg-success px-3 py-2" style="cursor:pointer;">
+                                                <span class="badge rounded-pill bg-success px-3 py-2">
                                                     <i class="bi bi-check-circle me-1"></i> Aktif
                                                 </span>
                                             @else
-                                                <span class="badge rounded-pill bg-secondary px-3 py-2" style="cursor:pointer;">
+                                                <span class="badge rounded-pill bg-secondary px-3 py-2">
                                                     <i class="bi bi-dash-circle me-1"></i> Nonaktif
                                                 </span>
                                             @endif

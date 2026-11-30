@@ -93,12 +93,12 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th class="ps-4" style="width: 55px;">No</th>
+                            <th class="ps-4">No</th>
                             <th>Nama Menu</th>
-                            <th style="width: 140px;">Kategori</th>
-                            <th style="width: 160px;">Harga Satuan</th>
-                            <th style="width: 190px;">Sisa Stok</th>
-                            <th class="text-center pe-4" style="width: 170px;">Aksi</th>
+                            <th>Kategori</th>
+                            <th>Harga Satuan</th>
+                            <th>Sisa Stok</th>
+                            <th class="text-center pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>

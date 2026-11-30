@@ -9,6 +9,7 @@ use App\Http\Controllers\FnbItemController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\OperatorController;
 use App\Http\Controllers\PcCategoryController;
+use App\Http\Controllers\SessionFnbOrderController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -40,6 +41,9 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
     Route::post('/billing/start', [BillingController::class, 'startSession'])->name('billing.start');
     Route::get('/billing/{session}', [BillingController::class, 'show'])->name('billing.show');
     Route::post('/billing/{session}/checkout', [BillingController::class, 'checkout'])->name('billing.checkout');
+    Route::post('/billing/{session}/fnb', [SessionFnbOrderController::class, 'store'])->name('billing.fnb.store');
+    Route::patch('/billing/{session}/fnb/{order}/deliver', [SessionFnbOrderController::class, 'markDelivered'])->name('billing.fnb.deliver');
+    Route::delete('/billing/{session}/fnb/{order}', [SessionFnbOrderController::class, 'destroy'])->name('billing.fnb.destroy');
 });
 
 // Route khusus Admin

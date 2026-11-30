@@ -123,7 +123,7 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th class="ps-4" style="width: 60px;">#</th>
+                                <th class="ps-4">#</th>
                                 <th>Nomor PC</th>
                                 <th>Kategori</th>
                                 <th>Spesifikasi</th>
@@ -275,7 +275,7 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th class="ps-4" style="width: 60px;">#</th>
+                                <th class="ps-4">#</th>
                                 <th>Nomor PC</th>
                                 <th>Kategori</th>
                                 <th>Spesifikasi</th>

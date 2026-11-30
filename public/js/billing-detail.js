@@ -1,4 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
+    function formatRupiah(amount) {
+        return 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
+    }
+
     const monitorEl = document.getElementById('session-detail-monitor');
     if (monitorEl && monitorEl.dataset.sessionStatus === 'active') {
         const startMs = new Date(monitorEl.dataset.startTime).getTime();
@@ -11,10 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const elapsedMinutesEl = document.getElementById('detail-elapsed-minutes');
         const pcCostEl = document.getElementById('detail-pc-cost');
         const grandTotalEl = document.getElementById('detail-grand-total');
-
-        function formatRupiah(amount) {
-            return 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
-        }
 
         function formatDuration(totalSeconds) {
             const hrs = Math.floor(totalSeconds / 3600);
@@ -54,12 +54,45 @@ document.addEventListener('DOMContentLoaded', function () {
         setInterval(updateDetailArgometer, 1000);
     }
 
-    const checkoutForm = document.getElementById('checkout-billing-form');
-    if (checkoutForm) {
-        checkoutForm.addEventListener('submit', function (event) {
-            if (!window.confirm(this.dataset.confirmMessage || 'Konfirmasi checkout dan selesaikan tagihan?')) {
+    const fnbItemSelect = document.getElementById('fnbItemSelect');
+    const fnbQuantityInput = document.getElementById('fnbQuantityInput');
+    const fnbPreviewSubtotal = document.getElementById('fnbPreviewSubtotal');
+    const fnbStockHint = document.getElementById('fnbStockHint');
+
+    function updateFnbPreview() {
+        if (!fnbItemSelect || !fnbQuantityInput || !fnbPreviewSubtotal || !fnbStockHint) return;
+
+        const selectedOption = fnbItemSelect.selectedOptions[0];
+        const quantity = Math.max(0, Number.parseInt(fnbQuantityInput.value, 10) || 0);
+
+        if (!selectedOption || !selectedOption.value) {
+            fnbQuantityInput.max = '50';
+            fnbPreviewSubtotal.textContent = formatRupiah(0);
+            fnbStockHint.textContent = '';
+            return;
+        }
+
+        const price = Number(selectedOption.dataset.price || 0);
+        const stock = Number(selectedOption.dataset.stock || 0);
+        const maxQty = Math.max(1, Math.min(50, stock));
+        fnbQuantityInput.max = String(maxQty);
+        fnbPreviewSubtotal.textContent = formatRupiah(price * quantity);
+        fnbStockHint.textContent = quantity > stock
+            ? `Stok tidak mencukupi (tersisa ${stock}).`
+            : `Stok tersedia: ${stock} (sisa setelah pesanan: ${stock - quantity}).`;
+    }
+
+    if (fnbItemSelect && fnbQuantityInput) {
+        fnbItemSelect.addEventListener('change', updateFnbPreview);
+        fnbQuantityInput.addEventListener('input', updateFnbPreview);
+        updateFnbPreview();
+    }
+
+    document.querySelectorAll('[data-confirm-message]').forEach((form) => {
+        form.addEventListener('submit', function (event) {
+            if (!window.confirm(this.dataset.confirmMessage)) {
                 event.preventDefault();
             }
         });
-    }
+    });
 });

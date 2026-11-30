@@ -30,7 +30,7 @@
                 <div class="card auth-card">
                     <div class="card-body p-4 p-sm-5">
                         <div class="text-center mb-4">
-                            <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3" style="width: 60px; height: 60px;">
+                            <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-circle mb-3 p-3">
                                 <i class="bi bi-pc-display-horizontal fs-3"></i>
                             </div>
                             <h4 class="fw-bold mb-1">Daftar Akun Member</h4>

@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\BillingPackage;
 use App\Models\BillingSession;
 use App\Models\Computer;
+use App\Models\FnbItem;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -142,7 +144,7 @@ class BillingController extends Controller
             BillingSession::create([
                 'invoice_code' => $invoiceCode,
                 'computer_id' => $computer->id,
-                'user_id' => auth()->id(),
+                'user_id' => Auth::id(),
                 'member_id' => $memberId,
                 'billing_package_id' => $billingPackageId,
                 'customer_name' => $customerName,
@@ -181,7 +183,12 @@ class BillingController extends Controller
             'fnbOrders.fnbItem',
         ]);
 
-        return view('billing.show', compact('session'));
+        $fnbItems = FnbItem::query()
+            ->orderBy('category')
+            ->orderBy('name')
+            ->get();
+
+        return view('billing.show', compact('session', 'fnbItems'));
     }
 
     public function checkout(BillingSession $session): RedirectResponse
