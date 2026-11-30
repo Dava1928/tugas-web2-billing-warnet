@@ -77,7 +77,10 @@
                             <button type="submit" class="btn btn-success btn-lg w-100 fw-bold"><i class="bi bi-check2-circle me-1"></i> Checkout &amp; Tandai Lunas</button>
                         </form>
                     @else
-                        <div class="alert alert-success mb-0 text-center"><i class="bi bi-patch-check-fill me-1"></i> Transaksi telah selesai dan dibayar lunas pada {{ $session->end_time?->format('d M Y, H:i') }}.</div>
+                        <div class="alert alert-success mb-3 text-center"><i class="bi bi-patch-check-fill me-1"></i> Transaksi telah selesai dan dibayar lunas pada {{ $session->end_time?->format('d M Y, H:i') }}.</div>
+                        <a href="{{ route('billing.receipt', $session->id) }}" class="btn btn-primary btn-lg w-100 fw-bold">
+                            <i class="bi bi-printer me-1"></i> Cetak Struk / Nota
+                        </a>
                     @endif
                 </div>
             </div>

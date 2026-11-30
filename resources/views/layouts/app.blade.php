@@ -162,7 +162,7 @@
 
     <div class="app-wrapper">
         <!-- Sidebar Desktop -->
-        <aside class="sidebar sidebar-desktop">
+        <aside class="sidebar sidebar-desktop d-print-none">
             <a href="{{ route('dashboard') }}" class="sidebar-brand">
                 <span class="sidebar-brand-icon">
                     <i class="bi bi-pc-display-horizontal"></i>
@@ -185,6 +185,13 @@
                         <a href="{{ route('billing.index') }}" class="nav-link {{ request()->routeIs('billing.*') ? 'active' : '' }}">
                             <i class="bi bi-display"></i>
                             <span>Billing &amp; Monitor PC</span>
+                        </a>
+                    @endif
+
+                    @if($currentRole === 'member')
+                        <a href="{{ route('member.sessions.index') }}" class="nav-link {{ request()->routeIs('member.sessions.*') ? 'active' : '' }}">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Riwayat Bermain</span>
                         </a>
                     @endif
                 </nav>
@@ -222,7 +229,7 @@
                             <i class="bi bi-people"></i>
                             <span>Kelola Operator</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('reports.financial') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                             <i class="bi bi-graph-up-arrow"></i>
                             <span>Laporan Keuangan</span>
                         </a>
@@ -239,7 +246,7 @@
         </aside>
 
         <!-- Sidebar Mobile Offcanvas -->
-        <div class="offcanvas offcanvas-start sidebar text-white d-lg-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas offcanvas-start sidebar text-white d-lg-none d-print-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
             <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
                 <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
                     <span class="sidebar-brand-icon">
@@ -266,6 +273,13 @@
                             <span>Billing &amp; Monitor PC</span>
                         </a>
                     @endif
+
+                    @if($currentRole === 'member')
+                        <a href="{{ route('member.sessions.index') }}" class="nav-link {{ request()->routeIs('member.sessions.*') ? 'active' : '' }}">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Riwayat Bermain</span>
+                        </a>
+                    @endif
                 </nav>
 
                 @if(in_array($currentRole, ['admin', 'operator']))
@@ -301,7 +315,7 @@
                             <i class="bi bi-people"></i>
                             <span>Kelola Operator</span>
                         </a>
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('reports.financial') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                             <i class="bi bi-graph-up-arrow"></i>
                             <span>Laporan Keuangan</span>
                         </a>
@@ -313,7 +327,7 @@
         <!-- Main Content -->
         <div class="main-content">
             <!-- Top Navbar -->
-            <header class="top-navbar d-flex align-items-center justify-content-between">
+            <header class="top-navbar d-flex align-items-center justify-content-between d-print-none">
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
                         <i class="bi bi-list fs-5"></i>
@@ -367,7 +381,7 @@
                 @yield('content')
             </main>
 
-            <footer class="bg-white border-top py-2 px-4 text-muted small d-flex justify-content-between align-items-center">
+            <footer class="bg-white border-top py-2 px-4 text-muted small d-flex justify-content-between align-items-center d-print-none">
                 <span>&copy; {{ date('Y') }} Sistem Manajemen &amp; Billing Warnet</span>
                 <span>Laravel v{{ app()->version() }}</span>
             </footer>

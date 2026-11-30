@@ -28,9 +28,9 @@ class DashboardController extends Controller
             $myTotalMinutes = (int) BillingSession::where('member_id', $user->id)
                 ->where('session_status', 'completed')
                 ->sum('duration_minutes');
-            $myRecentSessions = BillingSession::with('computer')
+            $myRecentSessions = BillingSession::with(['computer.category', 'package'])
                 ->where('member_id', $user->id)
-                ->latest()
+                ->latest('start_time')
                 ->take(5)
                 ->get();
 

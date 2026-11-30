@@ -261,4 +261,31 @@ class BillingController extends Controller
             ->route('billing.index')
             ->with($result['status'], $result['message']);
     }
+
+    public function receipt(BillingSession $session): View|RedirectResponse
+    {
+        $user = Auth::user();
+        $isStaff = in_array($user->role, ['admin', 'operator'], true);
+        $isOwnerMember = $user->role === 'member' && (int) $session->member_id === (int) $user->id;
+
+        if (! $isStaff && ! $isOwnerMember) {
+            abort(403, 'Anda tidak memiliki hak akses untuk melihat struk transaksi ini.');
+        }
+
+        if ($session->session_status !== 'completed') {
+            return redirect()
+                ->back()
+                ->with('error', 'Struk hanya dapat dicetak setelah sesi billing selesai.');
+        }
+
+        $session->load([
+            'computer.category',
+            'operator',
+            'member',
+            'package',
+            'fnbOrders.fnbItem',
+        ]);
+
+        return view('billing.receipt', compact('session'));
+    }
 }

@@ -108,7 +108,7 @@
         </div>
 
         <!-- Status Ketersediaan Unit PC untuk Member -->
-        <div class="card border-0 shadow-sm rounded-3">
+        <div class="card border-0 shadow-sm rounded-3 mb-4">
             <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-display-fill text-primary fs-5"></i>
@@ -167,6 +167,88 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="text-center py-4 text-muted">Belum ada data unit PC.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 Riwayat Sesi Terakhir Member -->
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-white py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clock-history text-info fs-5"></i>
+                    <h2 class="h6 fw-bold mb-0">5 Riwayat Sesi Terakhir</h2>
+                </div>
+                <a href="{{ route('member.sessions.index') }}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-list-ul me-1"></i> Lihat Semua Riwayat
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Invoice</th>
+                                <th>Unit PC</th>
+                                <th>Mode</th>
+                                <th>Waktu Mulai</th>
+                                <th class="text-center">Durasi</th>
+                                <th class="text-end">Total Bayar</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center pe-4">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($myRecentSessions as $recentSession)
+                                <tr>
+                                    <td class="ps-4 fw-bold font-monospace small">{{ $recentSession->invoice_code }}</td>
+                                    <td>
+                                        <span class="fw-semibold">{{ $recentSession->computer->pc_number ?? '-' }}</span>
+                                        <small class="text-muted d-block">{{ $recentSession->computer->category->name ?? '-' }}</small>
+                                    </td>
+                                    <td>
+                                        @if($recentSession->billing_type === 'package')
+                                            <span class="badge bg-info text-dark">{{ $recentSession->package->name ?? 'Paket' }}</span>
+                                        @else
+                                            <span class="badge bg-warning text-dark">Open Billing</span>
+                                        @endif
+                                    </td>
+                                    <td class="small">{{ $recentSession->start_time?->format('d M Y, H:i') ?? '-' }}</td>
+                                    <td class="text-center small">
+                                        @if($recentSession->session_status === 'completed')
+                                            {{ $recentSession->duration_minutes ?? 0 }} mnt
+                                        @else
+                                            <span class="text-muted">Berjalan</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-end fw-semibold">
+                                        Rp {{ number_format($recentSession->grand_total, 0, ',', '.') }}
+                                    </td>
+                                    <td class="text-center">
+                                        @if($recentSession->session_status === 'completed')
+                                            <span class="badge bg-success">Selesai</span>
+                                        @else
+                                            <span class="badge bg-primary">Aktif</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center pe-4">
+                                        @if($recentSession->session_status === 'completed')
+                                            <a href="{{ route('billing.receipt', $recentSession->id) }}" class="btn btn-outline-primary btn-sm">
+                                                <i class="bi bi-receipt me-1"></i> Nota
+                                            </a>
+                                        @else
+                                            <span class="text-muted small">-</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="8" class="text-center py-4 text-muted">
+                                        Belum ada riwayat sesi bermain pada akun Anda.
+                                    </td>
                                 </tr>
                             @endforelse
                         </tbody>

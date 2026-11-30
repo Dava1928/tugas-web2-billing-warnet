@@ -5,8 +5,10 @@ use App\Http\Controllers\BillingController;
 use App\Http\Controllers\BillingPackageController;
 use App\Http\Controllers\ComputerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FinancialReportController;
 use App\Http\Controllers\FnbItemController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MemberHistoryController;
 use App\Http\Controllers\OperatorController;
 use App\Http\Controllers\PcCategoryController;
 use App\Http\Controllers\SessionFnbOrderController;
@@ -32,6 +34,12 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/billing/{session}/receipt', [BillingController::class, 'receipt'])->name('billing.receipt');
+});
+
+// Route khusus Member
+Route::middleware(['auth', 'role:member'])->group(function () {
+    Route::get('/my-sessions', [MemberHistoryController::class, 'index'])->name('member.sessions.index');
 });
 
 // Route untuk Admin & Operator
@@ -59,4 +67,5 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('operators', OperatorController::class)->except(['show']);
     Route::delete('members/{member}', [MemberController::class, 'destroy'])->name('members.destroy');
+    Route::get('/reports/financial', [FinancialReportController::class, 'index'])->name('reports.financial');
 });
