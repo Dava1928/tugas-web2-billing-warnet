@@ -1336,6 +1336,304 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
+   NETZONE Arena Floor Map, Cashier HUD & F&B Offcanvas Drawer (Fase 9C)
+   ========================================================================== */
+
+/* Utility Lebar Progress Bar (kelipatan 5%, Zero Inline Style) */
+.nz-w-5 { width: 5%; }
+.nz-w-10 { width: 10%; }
+.nz-w-15 { width: 15%; }
+.nz-w-20 { width: 20%; }
+.nz-w-25 { width: 25%; }
+.nz-w-30 { width: 30%; }
+.nz-w-35 { width: 35%; }
+.nz-w-40 { width: 40%; }
+.nz-w-45 { width: 45%; }
+.nz-w-50 { width: 50%; }
+.nz-w-55 { width: 55%; }
+.nz-w-60 { width: 60%; }
+.nz-w-65 { width: 65%; }
+.nz-w-70 { width: 70%; }
+.nz-w-75 { width: 75%; }
+.nz-w-80 { width: 80%; }
+.nz-w-85 { width: 85%; }
+.nz-w-90 { width: 90%; }
+.nz-w-95 { width: 95%; }
+.nz-w-100 { width: 100%; }
+
+/* Tactical Filter Toolbar */
+.nz-filter-bar {
+    background-color: var(--nz-surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--nz-border);
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-card);
+    border-radius: 0.9rem;
+    padding: 1rem 1.15rem;
+}
+
+.nz-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--nz-border-strong);
+    background-color: var(--nz-surface-elevated);
+    color: var(--nz-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s var(--nz-ease), background-color 0.2s var(--nz-ease), color 0.2s var(--nz-ease), box-shadow 0.2s var(--nz-ease), transform 0.15s var(--nz-ease);
+}
+
+.nz-filter-pill:hover {
+    color: #ffffff;
+    border-color: var(--nz-border-cyan);
+    transform: translateY(-1px);
+}
+
+.nz-filter-pill.is-active {
+    background-color: rgba(0, 240, 255, 0.14);
+    border-color: var(--nz-cyan);
+    color: var(--nz-cyan);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+}
+
+.nz-filter-count {
+    font-family: var(--nz-font-mono);
+    font-size: 0.72rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background-color: rgba(5, 8, 16, 0.55);
+    color: var(--nz-text-primary);
+}
+
+/* Hardware Telemetry Rig Card */
+.nz-pc-rig {
+    position: relative;
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.95rem;
+    overflow: hidden;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-card);
+    transition: transform 0.22s var(--nz-ease), border-color 0.22s var(--nz-ease), box-shadow 0.22s var(--nz-ease);
+}
+
+.nz-pc-rig::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--nz-border-strong);
+}
+
+.nz-pc-rig.is-available::before {
+    background: linear-gradient(90deg, var(--nz-emerald), #34d399);
+}
+
+.nz-pc-rig.is-available:hover {
+    transform: translateY(-3px);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: var(--nz-specular-top), 0 12px 28px rgba(16, 185, 129, 0.14);
+}
+
+.nz-pc-rig.is-in-use {
+    border-color: rgba(0, 240, 255, 0.38);
+    box-shadow: var(--nz-specular-top), 0 0 24px rgba(0, 240, 255, 0.12);
+}
+
+.nz-pc-rig.is-in-use::before {
+    background: linear-gradient(90deg, var(--nz-cyan), #3b82f6);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+.nz-pc-rig.is-in-use:hover {
+    transform: translateY(-3px);
+    border-color: var(--nz-cyan);
+    box-shadow: var(--nz-specular-top), 0 0 28px rgba(0, 240, 255, 0.2);
+}
+
+.nz-pc-rig.is-maintenance {
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+.nz-pc-rig.is-maintenance::before {
+    background: linear-gradient(90deg, var(--nz-amber), #fbbf24);
+}
+
+.nz-pc-rig-number {
+    font-family: var(--nz-font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.nz-spec-strip {
+    background-color: rgba(10, 15, 29, 0.72);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    font-family: var(--nz-font-mono);
+    font-size: 0.72rem;
+    color: var(--nz-text-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.45;
+}
+
+.nz-rig-timer {
+    font-family: var(--nz-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.32rem 0.85rem;
+    border-radius: 0.5rem;
+    display: inline-block;
+}
+
+.nz-detail-timer {
+    font-family: var(--nz-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 1.25rem;
+    border-radius: 0.65rem;
+    display: inline-block;
+}
+
+/* Cashier HUD & Kalkulator Kembalian */
+.nz-cashier-panel {
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.95rem;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-card);
+}
+
+@media (min-width: 992px) {
+    .nz-cashier-panel {
+        position: sticky;
+        top: 5.25rem;
+    }
+}
+
+.nz-tender-box {
+    background-color: rgba(10, 15, 29, 0.78);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.nz-preset-chip {
+    border: 1px solid var(--nz-border-strong);
+    background-color: var(--nz-surface-elevated);
+    color: var(--nz-text-primary);
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    font-family: var(--nz-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s var(--nz-ease), background-color 0.18s var(--nz-ease), color 0.18s var(--nz-ease), transform 0.14s var(--nz-ease);
+}
+
+.nz-preset-chip:hover,
+.nz-preset-chip.is-active {
+    background-color: rgba(0, 240, 255, 0.15);
+    border-color: var(--nz-cyan);
+    color: var(--nz-cyan);
+}
+
+.nz-preset-chip:active {
+    transform: scale(0.97);
+}
+
+.nz-change-readout {
+    font-family: var(--nz-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--nz-text-secondary);
+}
+
+.nz-change-readout.is-change-positive {
+    color: var(--nz-emerald);
+}
+
+.nz-change-readout.is-change-short {
+    color: var(--nz-crimson);
+}
+
+/* F&B Slide-Over Offcanvas Drawer & Tactical Order Tickets */
+.offcanvas.nz-offcanvas {
+    background-color: var(--nz-bg-obsidian);
+    border-left: 1px solid var(--nz-border-cyan);
+    box-shadow: -16px 0 42px rgba(2, 6, 23, 0.78);
+}
+
+@media (min-width: 576px) {
+    .offcanvas.nz-offcanvas {
+        --bs-offcanvas-width: 480px;
+    }
+}
+
+.nz-offcanvas-header {
+    background-color: rgba(15, 22, 41, 0.95);
+    border-bottom: 1px solid var(--nz-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nz-qty-stepper {
+    display: flex;
+    align-items: stretch;
+}
+
+.nz-qty-stepper .btn {
+    border-color: var(--nz-border-strong);
+    background-color: var(--nz-surface-elevated);
+    color: var(--nz-text-primary);
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.nz-qty-stepper .btn:hover {
+    border-color: var(--nz-cyan);
+    color: var(--nz-cyan);
+}
+
+.nz-qty-stepper .form-control {
+    text-align: center;
+    font-family: var(--nz-font-mono);
+    font-weight: 700;
+}
+
+.nz-order-ticket {
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border);
+    border-left: 3px solid var(--nz-amber);
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--nz-specular-top);
+    transition: border-color 0.2s var(--nz-ease), transform 0.18s var(--nz-ease);
+}
+
+.nz-order-ticket.is-delivered {
+    border-left-color: var(--nz-emerald);
+}
+
+.nz-order-ticket:hover {
+    border-color: var(--nz-border-strong);
+}
+
+/* ==========================================================================
    Print Isolation Engine (@media print)
    Menetralkan tema gelap menjadi cetak putih bersih kontras tinggi
    ========================================================================== */
