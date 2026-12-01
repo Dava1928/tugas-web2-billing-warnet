@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BillingPackage;
 use App\Models\BillingSession;
 use App\Models\Computer;
 use App\Models\PcCategory;
@@ -23,11 +24,32 @@ class DashboardController extends Controller
             ->get();
 
         if ($user->role === 'member') {
-            $categories = PcCategory::orderBy('hourly_rate')->get();
+            $categories = PcCategory::withCount([
+                'computers',
+                'computers as available_computers_count' => fn ($query) => $query->where('status', 'available'),
+            ])
+                ->orderBy('hourly_rate')
+                ->get();
+
+            $activePackages = BillingPackage::with('category')
+                ->where('is_active', true)
+                ->orderBy('pc_category_id')
+                ->orderBy('duration_minutes')
+                ->get();
+
+            $myActiveSession = BillingSession::with(['computer.category', 'package'])
+                ->where('member_id', $user->id)
+                ->where('session_status', 'active')
+                ->latest('start_time')
+                ->first();
+
             $myTotalSessions = BillingSession::where('member_id', $user->id)->count();
             $myTotalMinutes = (int) BillingSession::where('member_id', $user->id)
                 ->where('session_status', 'completed')
                 ->sum('duration_minutes');
+            $myTotalSpent = (int) BillingSession::where('member_id', $user->id)
+                ->where('payment_status', 'paid')
+                ->sum('grand_total');
             $myRecentSessions = BillingSession::with(['computer.category', 'package'])
                 ->where('member_id', $user->id)
                 ->latest('start_time')
@@ -40,8 +62,11 @@ class DashboardController extends Controller
                 'inUseComputers',
                 'computers',
                 'categories',
+                'activePackages',
+                'myActiveSession',
                 'myTotalSessions',
                 'myTotalMinutes',
+                'myTotalSpent',
                 'myRecentSessions'
             ));
         }

@@ -1,195 +1,288 @@
 @extends('layouts.app')
 
 @section('title', 'Dashboard')
-@section('page-title', auth()->user()->role === 'member' ? 'Portal Member NETZONE' : 'Executive Arena Telemetry')
+@section('page-title', auth()->user()->role === 'member' ? 'Gamer Arena Lobby' : 'Executive Arena Telemetry')
 
 @section('content')
     @if(auth()->user()->role === 'member')
-        <!-- Portal Member -->
-        <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
-            <div class="col">
-                <div class="nz-kpi-card h-100">
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <div>
-                            <div class="nz-kpi-label mb-1">PC Tersedia Saat Ini</div>
-                            <div class="nz-kpi-value text-success">{{ $availableComputers }}</div>
-                            <div class="nz-kpi-meta">dari {{ $totalComputers }} unit PC arena</div>
+        @php
+            $memberUser = auth()->user();
+            $memberInitials = collect(explode(' ', trim($memberUser->name)))
+                ->filter()
+                ->take(2)
+                ->map(fn (string $part) => strtoupper(mb_substr($part, 0, 1)))
+                ->implode('');
+
+            $playedHours = intdiv($myTotalMinutes, 60);
+
+            if ($playedHours >= 50) {
+                $rankName = 'NETZONE LEGEND';
+                $rankClass = 'is-legend';
+                $rankIcon = 'bi-trophy-fill';
+                $nextRankText = 'Tier Tertinggi Tercapai';
+                $rankPercentExact = 100;
+            } elseif ($playedHours >= 20) {
+                $rankName = 'TACTICAL ELITE';
+                $rankClass = 'is-elite';
+                $rankIcon = 'bi-gem';
+                $nextTargetMins = 3000;
+                $rankPercentExact = min(100, max(0, round((($myTotalMinutes - 1200) / ($nextTargetMins - 1200)) * 100)));
+                $nextRankText = 'Menuju NETZONE LEGEND (50 Jam)';
+            } elseif ($playedHours >= 5) {
+                $rankName = 'CYBER VETERAN';
+                $rankClass = 'is-veteran';
+                $rankIcon = 'bi-shield-shaded';
+                $nextTargetMins = 1200;
+                $rankPercentExact = min(100, max(0, round((($myTotalMinutes - 300) / ($nextTargetMins - 300)) * 100)));
+                $nextRankText = 'Menuju TACTICAL ELITE (20 Jam)';
+            } else {
+                $rankName = 'ARENA ROOKIE';
+                $rankClass = 'is-rookie';
+                $rankIcon = 'bi-stars';
+                $nextTargetMins = 300;
+                $rankPercentExact = min(100, max(0, round(($myTotalMinutes / $nextTargetMins) * 100)));
+                $nextRankText = 'Menuju CYBER VETERAN (5 Jam)';
+            }
+
+            $rankWidthStep = (int) (round($rankPercentExact / 5) * 5);
+        @endphp
+
+        {{-- Active Session Live HUD (Kondisional jika member sedang bermain) --}}
+        @if($myActiveSession)
+            <div
+                class="nz-active-match-hud mb-4"
+                data-live-session
+                data-start-time="{{ $myActiveSession->start_time->toIso8601String() }}"
+                data-billing-type="{{ $myActiveSession->billing_type }}"
+                data-hourly-rate="{{ $myActiveSession->applied_hourly_rate }}"
+                data-duration-minutes="{{ $myActiveSession->duration_minutes ?? 0 }}"
+                data-package-price="{{ $myActiveSession->pc_total_cost }}"
+                data-fnb-total="{{ $myActiveSession->fnb_total_cost }}"
+            >
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="nz-led-dot is-cyan"></span>
+                            <span class="nz-mono small text-info fw-bold text-uppercase">LIVE MATCH SESSION BERJALAN</span>
                         </div>
-                        <div class="nz-kpi-icon is-emerald">
-                            <i class="bi bi-pc-display"></i>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="nz-pc-rig-number">{{ $myActiveSession->computer->pc_number ?? 'PC' }}</span>
+                            <span class="badge {{ str_contains(strtolower($myActiveSession->computer->category->name ?? ''), 'vip') ? 'nz-badge-vip' : 'bg-secondary' }}">
+                                {{ $myActiveSession->computer->category->name ?? '-' }}
+                            </span>
+                            @if($myActiveSession->billing_type === 'package')
+                                <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">
+                                    Paket: {{ $myActiveSession->package->name ?? '-' }}
+                                </span>
+                            @else
+                                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">
+                                    Open Billing
+                                </span>
+                            @endif
+                        </div>
+                        <div class="small text-secondary mt-1 nz-mono">
+                            Invoice: {{ $myActiveSession->invoice_code }} &bull; Mulai {{ $myActiveSession->start_time?->format('H:i:s') }}
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <div class="col">
-                <div class="nz-kpi-card h-100">
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <div>
-                            <div class="nz-kpi-label mb-1">Total Sesi Bermain</div>
-                            <div class="nz-kpi-value text-info">{{ $myTotalSessions }}</div>
-                            <div class="nz-kpi-meta">riwayat kunjungan terdaftar</div>
-                        </div>
-                        <div class="nz-kpi-icon is-cyan">
-                            <i class="bi bi-controller"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col">
-                <div class="nz-kpi-card h-100">
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <div>
-                            <div class="nz-kpi-label mb-1">Total Durasi Bermain</div>
-                            <div class="nz-kpi-value text-white">
-                                {{ intdiv($myTotalMinutes, 60) }}j {{ $myTotalMinutes % 60 }}m
+                    <div class="col-sm-6 col-lg-3 text-lg-center">
+                        <div class="nz-hud-pit py-2 px-3">
+                            <div class="nz-mono small text-secondary text-uppercase">
+                                {{ $myActiveSession->billing_type === 'package' ? 'Sisa Waktu' : 'Durasi Berjalan' }}
                             </div>
-                            <div class="nz-kpi-meta">akumulasi waktu billing selesai</div>
+                            <span class="badge bg-dark text-white nz-rig-timer mt-1" data-live-timer>00:00:00</span>
                         </div>
-                        <div class="nz-kpi-icon is-violet">
-                            <i class="bi bi-clock-history"></i>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3 text-lg-end">
+                        <div class="nz-hud-pit py-2 px-3">
+                            <div class="nz-mono small text-secondary text-uppercase">Estimasi Tagihan</div>
+                            <div class="fs-5 fw-bold text-info nz-mono mt-1" data-live-total>
+                                Rp {{ number_format($myActiveSession->grand_total, 0, ',', '.') }}
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        @endif
 
-        <!-- Daftar Keuntungan Tarif Member -->
-        <div class="nz-card mb-4 overflow-hidden">
-            <div class="card-header py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-stars text-warning fs-5"></i>
-                    <h2 class="h6 fw-bold text-white mb-0">Daftar Tarif Khusus Member Anda</h2>
+        {{-- Player Identity & Rank Progression Banner --}}
+        <section class="nz-player-banner mb-4" aria-label="Profil dan Peringkat Member">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="nz-player-avatar">{{ $memberInitials ?: 'MB' }}</div>
+                        <div class="min-w-0">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <span class="nz-rank-badge {{ $rankClass }}">
+                                    <i class="bi {{ $rankIcon }}"></i>
+                                    <span>{{ $rankName }}</span>
+                                </span>
+                            </div>
+                            <h2 class="h4 fw-bold text-white mb-1 text-truncate">{{ $memberUser->name }}</h2>
+                            <div class="nz-mono small text-secondary text-truncate">
+                                {{ $memberUser->email }} @if($memberUser->phone) &bull; {{ $memberUser->phone }} @endif
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center small mb-1">
+                            <span class="text-secondary">{{ $nextRankText }}</span>
+                            <span class="nz-mono text-info fw-semibold">{{ $rankPercentExact }}%</span>
+                        </div>
+                        <div class="nz-progress-track">
+                            <div class="nz-progress-fill nz-w-{{ $rankWidthStep }}"></div>
+                        </div>
+                    </div>
                 </div>
-                <span class="badge nz-badge-vip px-3 py-2">Status Member Aktif</span>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-sm-4">
+                            <div class="nz-hud-pit h-100">
+                                <div class="nz-kpi-label mb-1">Total Sesi</div>
+                                <div class="fs-4 fw-bold text-info nz-mono">{{ number_format($myTotalSessions, 0, ',', '.') }}</div>
+                                <small class="text-secondary">kunjungan arena</small>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="nz-hud-pit h-100">
+                                <div class="nz-kpi-label mb-1">Jam Bermain</div>
+                                <div class="fs-4 fw-bold text-white nz-mono">
+                                    {{ intdiv($myTotalMinutes, 60) }}j {{ $myTotalMinutes % 60 }}m
+                                </div>
+                                <small class="text-secondary">total selesai</small>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="nz-hud-pit h-100">
+                                <div class="nz-kpi-label mb-1">Pengeluaran</div>
+                                <div class="fs-5 fw-bold text-success nz-mono">Rp {{ number_format($myTotalSpent, 0, ',', '.') }}</div>
+                                <small class="text-secondary">transaksi lunas</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive nz-table-console">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th class="ps-4">Kategori PC</th>
-                            <th>Tarif Reguler / Jam</th>
-                            <th>Tarif Khusus Member / Jam</th>
-                            <th class="pe-4">Keterangan</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($categories as $category)
-                            @php
-                                $effectiveRate = $category->member_hourly_rate ?? $category->hourly_rate;
-                                $discount = $category->hourly_rate - $effectiveRate;
-                                $isVipCategory = str_contains(strtolower($category->name), 'vip');
-                            @endphp
-                            <tr>
-                                <td class="ps-4">
+        </section>
+
+        {{-- Live Arena Radar & Katalog Tarif Member --}}
+        <section class="mb-4" aria-label="Radar Ketersediaan Unit dan Tarif Member">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <h2 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
+                        <i class="bi bi-broadcast text-info"></i>
+                        <span>Live Arena Radar &amp; Tarif Khusus Member</span>
+                    </h2>
+                    <small class="text-secondary">Pantau kekosongan unit PC per kategori secara langsung sebelum menuju arena.</small>
+                </div>
+                <span class="nz-count-badge">{{ $availableComputers }} / {{ $totalComputers }} Unit Tersedia</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+                @forelse($categories as $category)
+                    @php
+                        $totalCatUnits = (int) ($category->computers_count ?? 0);
+                        $availCatUnits = (int) ($category->available_computers_count ?? 0);
+                        $availPercent = $totalCatUnits > 0 ? ($availCatUnits / $totalCatUnits) * 100 : 0;
+                        $availWidthStep = (int) (round($availPercent / 5) * 5);
+                        $effectiveRate = $category->member_hourly_rate ?? $category->hourly_rate;
+                        $discount = $category->hourly_rate - $effectiveRate;
+                        $savingPercent = $category->hourly_rate > 0 ? round(($discount / $category->hourly_rate) * 100) : 0;
+                        $isVipCategory = str_contains(strtolower($category->name), 'vip');
+                    @endphp
+                    <div class="col-md-6">
+                        <article class="nz-radar-card h-100 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="nz-led-dot {{ $availCatUnits > 0 ? 'is-emerald' : 'is-amber' }}"></span>
                                     <span class="badge {{ $isVipCategory ? 'nz-badge-vip' : 'bg-secondary' }} px-3 py-2">
                                         {{ $category->name }}
                                     </span>
-                                </td>
-                                <td class="nz-mono text-secondary {{ $discount > 0 ? 'text-decoration-line-through' : '' }}">
-                                    Rp {{ number_format($category->hourly_rate, 0, ',', '.') }}
-                                </td>
-                                <td>
-                                    <span class="fw-bold nz-mono text-success">
+                                </div>
+                                <span class="nz-mono fw-bold {{ $availCatUnits > 0 ? 'text-success' : 'text-warning' }}">
+                                    {{ $availCatUnits }} / {{ $totalCatUnits }} Tersedia
+                                </span>
+                            </div>
+
+                            <div class="nz-progress-track mb-3">
+                                <div class="nz-progress-fill nz-w-{{ $availWidthStep }} {{ $availCatUnits === 0 ? 'is-critical' : ($availPercent <= 25 ? 'is-warning' : '') }}"></div>
+                            </div>
+
+                            <p class="small text-secondary mb-3">{{ $category->description ?? 'Unit PC siap digunakan di arena.' }}</p>
+
+                            <div class="nz-hud-pit mt-auto d-flex justify-content-between align-items-center gap-2">
+                                <div>
+                                    <div class="small text-secondary">Tarif Member / Jam</div>
+                                    @if($discount > 0)
+                                        <span class="nz-mono small text-secondary text-decoration-line-through me-2">
+                                            Rp {{ number_format($category->hourly_rate, 0, ',', '.') }}
+                                        </span>
+                                    @endif
+                                    <span class="fw-bold nz-mono fs-5 text-info">
                                         Rp {{ number_format($effectiveRate, 0, ',', '.') }}
                                     </span>
-                                    @if($discount > 0)
-                                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 ms-1">
-                                            Hemat Rp {{ number_format($discount, 0, ',', '.') }}
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="text-secondary small pe-4">
-                                    <div class="nz-spec-text">{{ $category->description ?? '-' }}</div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="text-center py-4 text-secondary">Belum ada kategori PC.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                                </div>
+                                @if($savingPercent > 0)
+                                    <span class="badge nz-badge-vip px-3 py-2">Hemat {{ $savingPercent }}%</span>
+                                @else
+                                    <span class="badge bg-secondary">Standar</span>
+                                @endif
+                            </div>
+                        </article>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="nz-card p-4 text-center text-secondary">Belum ada kategori PC tersedia.</div>
+                    </div>
+                @endforelse
             </div>
-        </div>
 
-        <!-- Status Ketersediaan Unit PC untuk Member -->
-        <div class="nz-card mb-4 overflow-hidden">
-            <div class="card-header py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-display-fill text-info fs-5"></i>
-                    <h2 class="h6 fw-bold text-white mb-0">Ketersediaan Unit PC Saat Ini</h2>
+            {{-- Ringkasan Paket Billing Hemat Aktif --}}
+            @if($activePackages->isNotEmpty())
+                <div class="nz-card p-3 p-md-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <h3 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
+                            <i class="bi bi-box-seam text-warning"></i>
+                            <span>Paket Billing Hemat Aktif</span>
+                        </h3>
+                        <span class="nz-mono small text-secondary">Tersedia di Meja Operator</span>
+                    </div>
+                    <div class="row g-2">
+                        @foreach($activePackages as $pkg)
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="nz-hud-pit h-100 py-2 px-3">
+                                    <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                        <span class="fw-bold text-white small text-truncate">{{ $pkg->name }}</span>
+                                        <span class="badge {{ str_contains(strtolower($pkg->category->name ?? ''), 'vip') ? 'nz-badge-vip' : 'bg-secondary' }}">
+                                            {{ $pkg->category->name ?? '-' }}
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center nz-mono small">
+                                        <span class="text-secondary">{{ $pkg->duration_minutes }} mnt</span>
+                                        <span class="fw-bold text-info">Rp {{ number_format($pkg->price, 0, ',', '.') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-                <span class="nz-count-badge">{{ $availableComputers }} Tersedia / {{ $totalComputers }} Unit</span>
-            </div>
-            <div class="table-responsive nz-table-console">
-                <table class="table table-hover align-middle">
-                    <thead>
-                        <tr>
-                            <th class="ps-4 nz-col-no">#</th>
-                            <th>Nomor PC</th>
-                            <th>Kategori</th>
-                            <th>Spesifikasi</th>
-                            <th class="nz-col-price">Tarif Member / Jam</th>
-                            <th class="text-center pe-4 nz-col-status">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($computers as $index => $computer)
-                            @php
-                                $memberRate = $computer->category->member_hourly_rate ?? $computer->category->hourly_rate ?? 0;
-                                $isVip = str_contains(strtolower($computer->category->name ?? ''), 'vip');
-                            @endphp
-                            <tr>
-                                <td class="ps-4 nz-mono text-secondary">{{ $index + 1 }}</td>
-                                <td class="fw-bold nz-mono text-white">{{ $computer->pc_number }}</td>
-                                <td>
-                                    <span class="badge {{ $isVip ? 'nz-badge-vip' : 'bg-secondary' }}">
-                                        {{ $computer->category->name ?? '-' }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <div class="nz-spec-text">{{ $computer->specs ?? '-' }}</div>
-                                </td>
-                                <td class="fw-semibold nz-mono text-success">
-                                    Rp {{ number_format($memberRate, 0, ',', '.') }}
-                                </td>
-                                <td class="text-center pe-4">
-                                    @if($computer->status === 'available')
-                                        <span class="badge rounded-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
-                                            <span class="nz-led-dot is-emerald"></span> Tersedia
-                                        </span>
-                                    @elseif($computer->status === 'in_use')
-                                        <span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
-                                            <span class="nz-led-dot is-cyan"></span> Digunakan
-                                        </span>
-                                    @else
-                                        <span class="badge rounded-pill bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-3 py-2 d-inline-flex align-items-center gap-2">
-                                            <span class="nz-led-dot is-amber"></span> Maintenance
-                                        </span>
-                                    @endif
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center py-4 text-secondary">Belum ada data unit PC.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
+            @endif
+        </section>
 
-        <!-- 5 Riwayat Sesi Terakhir Member -->
+        {{-- 5 Riwayat Sesi Terakhir Member --}}
         <div class="nz-card overflow-hidden">
             <div class="card-header py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-clock-history text-info fs-5"></i>
-                    <h2 class="h6 fw-bold text-white mb-0">5 Riwayat Sesi Terakhir</h2>
+                    <div>
+                        <h2 class="h6 fw-bold text-white mb-0">5 Riwayat Sesi Terakhir</h2>
+                        <small class="text-secondary">Akses cepat nota digital transaksi terakhir Anda.</small>
+                    </div>
                 </div>
                 <a href="{{ route('member.sessions.index') }}" class="btn btn-sm nz-btn-cyber">
-                    <i class="bi bi-list-ul me-1"></i> Lihat Semua Riwayat
+                    <i class="bi bi-list-ul me-1"></i> Semua Riwayat Bermain
                 </a>
             </div>
             <div class="table-responsive nz-table-console">
@@ -198,7 +291,7 @@
                         <tr>
                             <th class="ps-4">Invoice</th>
                             <th>Unit PC</th>
-                            <th>Mode</th>
+                            <th>Mode Billing</th>
                             <th>Waktu Mulai</th>
                             <th class="text-center">Durasi</th>
                             <th class="text-end">Total Bayar</th>
@@ -208,11 +301,16 @@
                     </thead>
                     <tbody>
                         @forelse($myRecentSessions as $recentSession)
+                            @php
+                                $recentVip = str_contains(strtolower($recentSession->computer->category->name ?? ''), 'vip');
+                            @endphp
                             <tr>
                                 <td class="ps-4 fw-bold nz-mono small text-info">{{ $recentSession->invoice_code }}</td>
                                 <td>
                                     <span class="fw-semibold nz-mono text-white">{{ $recentSession->computer->pc_number ?? '-' }}</span>
-                                    <small class="text-secondary d-block">{{ $recentSession->computer->category->name ?? '-' }}</small>
+                                    <span class="badge {{ $recentVip ? 'nz-badge-vip' : 'bg-secondary' }} ms-1">
+                                        {{ $recentSession->computer->category->name ?? '-' }}
+                                    </span>
                                 </td>
                                 <td>
                                     @if($recentSession->billing_type === 'package')
@@ -242,7 +340,7 @@
                                 <td class="text-center pe-4">
                                     @if($recentSession->session_status === 'completed')
                                         <a href="{{ route('billing.receipt', $recentSession->id) }}" class="btn btn-outline-info btn-sm">
-                                            <i class="bi bi-receipt me-1"></i> Nota
+                                            <i class="bi bi-receipt me-1"></i> Lihat Nota
                                         </a>
                                     @else
                                         <span class="text-secondary small">-</span>
@@ -476,5 +574,9 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/data-console.js') }}"></script>
+    @if(auth()->user()->role === 'member')
+        <script src="{{ asset('js/member-lobby.js') }}"></script>
+    @else
+        <script src="{{ asset('js/data-console.js') }}"></script>
+    @endif
 @endpush

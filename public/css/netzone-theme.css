@@ -1902,11 +1902,212 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
+   NETZONE Gamer Arena Lobby & Dual-Mode Esports Ticket Receipt (Fase 9E)
+   ========================================================================== */
+
+/* Player Identity & Rank Telemetry Banner */
+.nz-player-banner {
+    background-color: var(--nz-surface-card);
+    background-image:
+        radial-gradient(circle at 8% 20%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 92% 80%, rgba(0, 240, 255, 0.12) 0%, transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    border: 1px solid var(--nz-border-strong);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-card);
+}
+
+.nz-player-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--nz-font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(139, 92, 246, 0.3));
+    border: 2px solid var(--nz-border-cyan);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.22);
+    flex-shrink: 0;
+}
+
+.nz-rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    font-family: var(--nz-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nz-rank-badge.is-rookie {
+    background-color: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+}
+
+.nz-rank-badge.is-veteran {
+    background-color: rgba(0, 240, 255, 0.14);
+    border: 1px solid var(--nz-border-cyan);
+    color: var(--nz-cyan);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+}
+
+.nz-rank-badge.is-elite {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(79, 70, 229, 0.28));
+    border: 1px solid rgba(167, 139, 250, 0.55);
+    color: #ddd6fe;
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
+}
+
+.nz-rank-badge.is-legend {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(234, 179, 8, 0.22));
+    border: 1px solid rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.32);
+}
+
+/* Active Match Live HUD Banner */
+.nz-active-match-hud {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(15, 22, 41, 0.96) 65%);
+    border: 1px solid var(--nz-border-cyan);
+    border-radius: 0.95rem;
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--nz-specular-top), 0 0 26px rgba(0, 240, 255, 0.14);
+}
+
+/* Live Arena Radar & Member Tariff Tile */
+.nz-radar-card {
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.95rem;
+    padding: 1.2rem;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-card);
+    transition: transform 0.22s var(--nz-ease), border-color 0.22s var(--nz-ease), box-shadow 0.22s var(--nz-ease);
+}
+
+.nz-radar-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--nz-border-cyan);
+    box-shadow: var(--nz-specular-top), 0 0 22px rgba(0, 240, 255, 0.12);
+}
+
+/* Dual-Mode Esports Pass & Thermal Receipt */
+.nz-ticket-shell {
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nz-ticket-controls {
+    width: 100%;
+    max-width: 560px;
+}
+
+.nz-ticket-card {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border-strong);
+    border-radius: 1rem;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-elevated);
+    overflow: hidden;
+    animation: nz-content-reveal 260ms var(--nz-ease) both;
+}
+
+.nz-ticket-perforation {
+    position: relative;
+    border-top: 2px dashed var(--nz-border-strong);
+    margin: 1.4rem -1.5rem;
+}
+
+.nz-ticket-perforation::before,
+.nz-ticket-perforation::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--nz-bg-void);
+    border: 1px solid var(--nz-border-strong);
+}
+
+.nz-ticket-perforation::before {
+    left: -12px;
+}
+
+.nz-ticket-perforation::after {
+    right: -12px;
+}
+
+.nz-stamp-paid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.9rem;
+    border-radius: 0.45rem;
+    border: 1.5px solid var(--nz-emerald);
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    font-family: var(--nz-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.nz-ticket-barcode {
+    height: 46px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    border-radius: 0.4rem;
+    background-color: #ffffff;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            #050810 0px,
+            #050810 3px,
+            transparent 3px,
+            transparent 5px,
+            #050810 5px,
+            #050810 7px,
+            transparent 7px,
+            transparent 11px,
+            #050810 11px,
+            #050810 16px,
+            transparent 16px,
+            transparent 18px,
+            #050810 18px,
+            #050810 20px,
+            transparent 20px,
+            transparent 25px
+        );
+    border: 4px solid #ffffff;
+}
+
+/* ==========================================================================
    Print Isolation Engine (@media print)
    Menetralkan tema gelap menjadi cetak putih bersih kontras tinggi
    ========================================================================== */
 
 @media print {
+    @page {
+        margin: 10mm;
+    }
+
     html,
     body {
         background: #ffffff !important;
@@ -1925,9 +2126,11 @@ h1, h2, h3, h4, h5, h6,
 
     .nz-app-wrapper,
     .nz-main-content,
+    .nz-ticket-shell,
     main {
         display: block !important;
         width: 100% !important;
+        min-height: auto !important;
         padding: 0 !important;
         margin: 0 !important;
         background: #ffffff !important;
@@ -1941,6 +2144,7 @@ h1, h2, h3, h4, h5, h6,
     .card,
     .nz-card,
     .nz-kpi-card,
+    .nz-ticket-card,
     .stat-card,
     .nz-hud-pit,
     .nz-table-console,
@@ -1950,9 +2154,43 @@ h1, h2, h3, h4, h5, h6,
     .bg-light,
     .list-group-item {
         background: #ffffff !important;
+        background-image: none !important;
         color: #000000 !important;
-        border-color: #cbd5e1 !important;
+        border-color: #94a3b8 !important;
         box-shadow: none !important;
+    }
+
+    .nz-ticket-card {
+        max-width: 100% !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important;
+        animation: none !important;
+    }
+
+    .nz-auth-laser-bar {
+        display: none !important;
+    }
+
+    .nz-ticket-perforation {
+        border-top: 1.5px dashed #475569 !important;
+    }
+
+    .nz-ticket-perforation::before,
+    .nz-ticket-perforation::after {
+        background-color: #ffffff !important;
+        border-color: #475569 !important;
+    }
+
+    .nz-stamp-paid {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1.5px solid #000000 !important;
+    }
+
+    .nz-ticket-barcode {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border-color: #ffffff !important;
     }
 
     .nz-kpi-value,
