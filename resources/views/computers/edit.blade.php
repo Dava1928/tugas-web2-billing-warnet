@@ -6,11 +6,11 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-3">
-                <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                    <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+            <div class="nz-card overflow-hidden">
+                <div class="card-header py-3 px-4 d-flex align-items-center justify-content-between">
+                    <h2 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
                         <i class="bi bi-pencil-square text-warning"></i>
-                        <span>Edit Unit PC: {{ $computer->pc_number }}</span>
+                        <span>Edit Unit PC: <span class="nz-mono text-info">{{ $computer->pc_number }}</span></span>
                     </h2>
                     <a href="{{ route('computers.index') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left me-1"></i> Kembali
@@ -34,7 +34,7 @@
 
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label for="pc_number" class="form-label fw-semibold">
+                                <label for="pc_number" class="form-label fw-semibold small text-secondary">
                                     Nomor PC <span class="text-danger">*</span>
                                 </label>
                                 <input
@@ -42,7 +42,7 @@
                                     name="pc_number"
                                     id="pc_number"
                                     value="{{ old('pc_number', $computer->pc_number) }}"
-                                    class="form-control @error('pc_number') is-invalid @enderror"
+                                    class="form-control nz-mono @error('pc_number') is-invalid @enderror"
                                     placeholder="Contoh: PC-06, VIP-04"
                                     maxlength="50"
                                     required
@@ -54,7 +54,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="pc_category_id" class="form-label fw-semibold">
+                                <label for="pc_category_id" class="form-label fw-semibold small text-secondary">
                                     Kategori PC <span class="text-danger">*</span>
                                 </label>
                                 @if($computer->status === 'in_use')
@@ -80,7 +80,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="specs" class="form-label fw-semibold">
+                            <label for="specs" class="form-label fw-semibold small text-secondary">
                                 Spesifikasi Hardware <span class="text-danger">*</span>
                             </label>
                             <textarea
@@ -98,7 +98,7 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="status" class="form-label fw-semibold">
+                            <label for="status" class="form-label fw-semibold small text-secondary">
                                 Status Unit PC
                             </label>
                             <select
@@ -122,11 +122,11 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                            <a href="{{ route('computers.index') }}" class="btn btn-light border px-4">
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top border-secondary border-opacity-25">
+                            <a href="{{ route('computers.index') }}" class="btn btn-light px-4">
                                 Batal
                             </a>
-                            <button type="submit" class="btn btn-primary px-4">
+                            <button type="submit" class="btn nz-btn-cyber px-4 fw-semibold">
                                 <i class="bi bi-save me-1"></i> Simpan Perubahan
                             </button>
                         </div>

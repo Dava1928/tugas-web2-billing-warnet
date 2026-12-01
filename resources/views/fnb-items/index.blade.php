@@ -6,7 +6,7 @@
 @section('content')
     {{-- Banner stok menipis --}}
     @if($lowStockCount > 0)
-        <div class="alert alert-warning d-flex align-items-center gap-2 shadow-sm mb-4" role="alert">
+        <div class="alert alert-warning d-flex align-items-center gap-2 mb-4" role="alert">
             <i class="bi bi-exclamation-triangle-fill fs-5"></i>
             <div>
                 Terdapat <strong>{{ $lowStockCount }} menu</strong> dengan stok menipis (&le;&nbsp;5&nbsp;porsi).
@@ -15,193 +15,160 @@
         </div>
     @endif
 
-    {{-- Kartu Pencarian & Filter --}}
-    <div class="card border-0 shadow-sm rounded-3 mb-4">
-        <div class="card-body">
-            <form action="{{ route('fnb-items.index') }}" method="GET" class="row g-3 align-items-end">
-                <div class="col-md-4">
-                    <label for="search" class="form-label fw-semibold small text-muted">Cari Nama Menu</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light"><i class="bi bi-search text-secondary"></i></span>
-                        <input
-                            type="text"
-                            name="search"
-                            id="search"
-                            value="{{ request('search') }}"
-                            class="form-control"
-                            placeholder="Ketik nama menu..."
-                        >
-                    </div>
-                </div>
-
-                <div class="col-md-3">
-                    <label for="category" class="form-label fw-semibold small text-muted">Filter Kategori</label>
-                    <select name="category" id="category" class="form-select">
-                        <option value="">Semua Kategori</option>
-                        <option value="makanan"  {{ request('category') === 'makanan'  ? 'selected' : '' }}>Makanan</option>
-                        <option value="minuman"  {{ request('category') === 'minuman'  ? 'selected' : '' }}>Minuman</option>
-                        <option value="snack"    {{ request('category') === 'snack'    ? 'selected' : '' }}>Snack</option>
-                    </select>
-                </div>
-
-                <div class="col-md-2 d-flex align-items-end">
-                    <div class="form-check mb-1">
-                        <input
-                            class="form-check-input"
-                            type="checkbox"
-                            name="low_stock"
-                            id="low_stock"
-                            value="1"
-                            {{ request('low_stock') ? 'checked' : '' }}
-                        >
-                        <label class="form-check-label small fw-semibold text-warning" for="low_stock">
-                            Stok Menipis (&le;&nbsp;5)
-                        </label>
-                    </div>
-                </div>
-
-                <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary px-3 d-flex align-items-center gap-1">
-                        <i class="bi bi-funnel"></i> Filter
-                    </button>
-                    <a href="{{ route('fnb-items.index') }}" class="btn btn-outline-secondary px-3 d-flex align-items-center gap-1">
-                        <i class="bi bi-arrow-counterclockwise"></i> Reset
-                    </a>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    {{-- Tabel Menu F&B --}}
-    <div class="card border-0 shadow-sm rounded-3">
-        <div class="card-header bg-white py-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="nz-card overflow-hidden" data-console-wrapper>
+        <div class="card-header py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div>
-                <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
-                    <i class="bi bi-cup-hot-fill text-primary"></i>
+                <h2 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-cup-hot-fill text-warning"></i>
                     <span>Daftar Menu Kantin F&amp;B</span>
                 </h2>
-                <small class="text-muted">Kelola menu makanan, minuman, dan snack yang tersedia di kantin warnet.</small>
+                <small class="text-secondary">Kelola menu makanan, minuman, dan snack beserta pantauan kapasitas stok.</small>
             </div>
-            <a href="{{ route('fnb-items.create') }}" class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3 py-2">
-                <i class="bi bi-plus-lg"></i>
-                <span>+ Tambah Menu F&amp;B</span>
-            </a>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="nz-count-badge" data-table-count>{{ $items->count() }} data</span>
+                <a href="{{ route('fnb-items.create') }}" class="btn btn-sm nz-btn-cyber px-3 py-2 fw-semibold">
+                    <i class="bi bi-plus-lg me-1"></i> Tambah Menu F&amp;B
+                </a>
+            </div>
         </div>
 
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="ps-4">No</th>
-                            <th>Nama Menu</th>
-                            <th>Kategori</th>
-                            <th>Harga Satuan</th>
-                            <th>Sisa Stok</th>
-                            <th class="text-center pe-4">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($items as $index => $item)
-                            <tr>
-                                <td class="ps-4 text-muted">{{ $items->firstItem() + $index }}</td>
-                                <td class="fw-semibold text-dark">{{ $item->name }}</td>
-                                <td>
-                                    @if($item->category === 'makanan')
-                                        <span class="badge rounded-pill bg-warning text-dark px-3 py-2">
-                                            <i class="bi bi-egg-fried me-1"></i> Makanan
-                                        </span>
-                                    @elseif($item->category === 'minuman')
-                                        <span class="badge rounded-pill bg-info text-dark px-3 py-2">
-                                            <i class="bi bi-cup-straw me-1"></i> Minuman
-                                        </span>
-                                    @else
-                                        <span class="badge rounded-pill bg-secondary px-3 py-2">
-                                            <i class="bi bi-bag me-1"></i> Snack
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="fw-semibold">
-                                    Rp {{ number_format($item->price, 0, ',', '.') }}
-                                </td>
-                                <td>
-                                    @if($item->stock === 0)
-                                        <span class="badge rounded-pill bg-danger px-3 py-2">
-                                            <i class="bi bi-x-circle me-1"></i> Stok Habis
-                                        </span>
-                                    @elseif($item->stock <= 5)
-                                        <span class="badge rounded-pill bg-warning text-dark px-3 py-2">
-                                            <i class="bi bi-exclamation-triangle me-1"></i> Menipis ({{ $item->stock }})
-                                        </span>
-                                    @else
-                                        <span class="badge rounded-pill bg-success px-3 py-2">
-                                            <i class="bi bi-check-circle me-1"></i> Tersedia ({{ $item->stock }})
-                                        </span>
-                                    @endif
-                                </td>
-                                <td class="text-center pe-4">
-                                    <div class="d-inline-flex gap-1">
-                                        <a href="{{ route('fnb-items.edit', $item) }}" class="btn btn-outline-warning btn-sm" title="Edit Menu">
-                                            <i class="bi bi-pencil-square"></i> Edit
-                                        </a>
-                                        <button
-                                            type="button"
-                                            class="btn btn-outline-danger btn-sm"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#deleteFnbModal"
-                                            data-action="{{ route('fnb-items.destroy', $item) }}"
-                                            data-name="{{ $item->name }}"
-                                            title="Hapus Menu"
-                                        >
-                                            <i class="bi bi-trash"></i> Hapus
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center py-5 text-muted">
-                                    <i class="bi bi-cup-hot fs-2 d-block mb-2"></i>
-                                    Belum ada menu F&amp;B yang sesuai filter atau terdaftar.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+        <div class="nz-console-toolbar">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="nz-filter-pill is-active" data-table-filter="all">Semua</button>
+                <button type="button" class="nz-filter-pill" data-table-filter="makanan">Makanan</button>
+                <button type="button" class="nz-filter-pill" data-table-filter="minuman">Minuman</button>
+                <button type="button" class="nz-filter-pill" data-table-filter="snack">Snack</button>
             </div>
+
+            <div class="nz-input-group nz-console-search">
+                <span class="nz-input-addon"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control" placeholder="Cari nama menu atau kategori..." data-table-search>
+            </div>
+        </div>
+
+        <div class="table-responsive nz-table-console">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th class="ps-4 nz-col-no">No</th>
+                        <th>Nama Menu</th>
+                        <th>Kategori</th>
+                        <th class="nz-col-price">Harga Satuan</th>
+                        <th class="nz-col-status">Status Stok</th>
+                        <th class="text-center pe-4 nz-col-actions">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($items as $index => $item)
+                        @php
+                            $searchHaystack = strtolower($item->name . ' ' . $item->category);
+                        @endphp
+                        <tr data-console-row data-filter-value="{{ $item->category }}" data-search-text="{{ $searchHaystack }}">
+                            <td class="ps-4 nz-mono text-secondary">{{ $items->firstItem() + $index }}</td>
+                            <td class="fw-bold text-white">{{ $item->name }}</td>
+                            <td>
+                                @if($item->category === 'makanan')
+                                    <span class="badge rounded-pill bg-warning text-dark px-3 py-2">
+                                        <i class="bi bi-egg-fried me-1"></i> Makanan
+                                    </span>
+                                @elseif($item->category === 'minuman')
+                                    <span class="badge rounded-pill bg-info text-dark px-3 py-2">
+                                        <i class="bi bi-cup-straw me-1"></i> Minuman
+                                    </span>
+                                @else
+                                    <span class="badge rounded-pill bg-secondary px-3 py-2">
+                                        <i class="bi bi-bag me-1"></i> Snack
+                                    </span>
+                                @endif
+                            </td>
+                            <td class="fw-bold nz-mono text-white">
+                                Rp {{ number_format($item->price, 0, ',', '.') }}
+                            </td>
+                            <td>
+                                @if($item->stock === 0)
+                                    <span class="nz-stock-badge is-empty">
+                                        <span class="nz-led-dot is-crimson"></span>
+                                        <span>Habis (0)</span>
+                                    </span>
+                                @elseif($item->stock <= 10)
+                                    <span class="nz-stock-badge is-low">
+                                        <span class="nz-led-dot is-amber"></span>
+                                        <span>Menipis ({{ $item->stock }})</span>
+                                    </span>
+                                @else
+                                    <span class="nz-stock-badge is-healthy">
+                                        <span class="nz-led-dot is-emerald"></span>
+                                        <span>Stok Aman ({{ $item->stock }})</span>
+                                    </span>
+                                @endif
+                            </td>
+                            <td class="text-center pe-4">
+                                <div class="nz-action-group">
+                                    <a href="{{ route('fnb-items.edit', $item) }}" class="btn btn-outline-warning btn-sm" title="Edit Menu">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </a>
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteFnbModal"
+                                        data-action="{{ route('fnb-items.destroy', $item) }}"
+                                        data-name="{{ $item->name }}"
+                                        title="Hapus Menu"
+                                    >
+                                        <i class="bi bi-trash"></i> Hapus
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-secondary">
+                                <i class="bi bi-cup-hot fs-2 d-block mb-2"></i>
+                                Belum ada menu F&amp;B yang terdaftar.
+                            </td>
+                        </tr>
+                    @endforelse
+                    <tr class="d-none" data-table-empty>
+                        <td colspan="6" class="text-center py-4 text-secondary">
+                            Tidak ada menu F&amp;B yang cocok dengan filter atau kata kunci pencarian.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
 
         @if($items->hasPages())
-            <div class="card-footer bg-white py-3">
+            <div class="card-footer py-3 px-4">
                 {{ $items->links('pagination::bootstrap-5') }}
             </div>
         @endif
     </div>
 
     {{-- Modal Konfirmasi Hapus --}}
-    <div class="modal fade" id="deleteFnbModal" tabindex="-1" aria-labelledby="deleteFnbModalLabel" aria-hidden="true">
+    <div class="modal fade" id="deleteFnbModal" tabindex="-1" aria-labelledby="deleteFnbModalLabel" aria-hidden="true" data-delete-modal>
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title d-flex align-items-center gap-2" id="deleteFnbModalLabel">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger d-flex align-items-center gap-2" id="deleteFnbModalLabel">
                         <i class="bi bi-exclamation-triangle-fill"></i>
                         <span>Konfirmasi Hapus Menu F&amp;B</span>
                     </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
-                <form id="deleteFnbForm" method="POST" action="">
+                <form id="deleteFnbForm" method="POST" action="" data-delete-form>
                     @csrf
                     @method('DELETE')
                     <div class="modal-body">
                         <p class="mb-2">
-                            Apakah Anda yakin ingin menghapus menu <strong id="deleteFnbName" class="text-danger"></strong>?
+                            Apakah Anda yakin ingin menghapus menu <strong id="deleteFnbName" class="text-danger" data-delete-name></strong>?
                         </p>
-                        <small class="text-muted">
+                        <small class="text-secondary">
                             Menu yang sudah pernah dipesan dalam transaksi tidak dapat dihapus.
                         </small>
                     </div>
-                    <div class="modal-footer bg-light">
-                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-danger btn-sm">
                             <i class="bi bi-trash me-1"></i> Ya, Hapus Menu
                         </button>
@@ -213,19 +180,5 @@
 @endsection
 
 @push('scripts')
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const deleteFnbModal = document.getElementById('deleteFnbModal');
-            const deleteFnbForm  = document.getElementById('deleteFnbForm');
-            const deleteFnbName  = document.getElementById('deleteFnbName');
-
-            if (deleteFnbModal) {
-                deleteFnbModal.addEventListener('show.bs.modal', function (event) {
-                    const button = event.relatedTarget;
-                    deleteFnbForm.setAttribute('action', button.getAttribute('data-action'));
-                    deleteFnbName.textContent = button.getAttribute('data-name');
-                });
-            }
-        });
-    </script>
+    <script src="{{ asset('js/data-console.js') }}"></script>
 @endpush

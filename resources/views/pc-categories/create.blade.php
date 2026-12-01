@@ -6,10 +6,10 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-3">
-                <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                    <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
-                        <i class="bi bi-plus-circle-fill text-primary"></i>
+            <div class="nz-card overflow-hidden">
+                <div class="card-header py-3 px-4 d-flex align-items-center justify-content-between">
+                    <h2 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
+                        <i class="bi bi-plus-circle-fill text-info"></i>
                         <span>Form Tambah Kategori PC</span>
                     </h2>
                     <a href="{{ route('pc-categories.index') }}" class="btn btn-outline-secondary btn-sm">
@@ -22,7 +22,7 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label for="name" class="form-label fw-semibold">
+                            <label for="name" class="form-label fw-semibold small text-secondary">
                                 Nama Kategori <span class="text-danger">*</span>
                             </label>
                             <input
@@ -43,7 +43,7 @@
 
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label for="hourly_rate" class="form-label fw-semibold">
+                                <label for="hourly_rate" class="form-label fw-semibold small text-secondary">
                                     Tarif Reguler / Jam <span class="text-danger">*</span>
                                 </label>
                                 <div class="input-group has-validation">
@@ -53,7 +53,7 @@
                                         name="hourly_rate"
                                         id="hourly_rate"
                                         value="{{ old('hourly_rate') }}"
-                                        class="form-control @error('hourly_rate') is-invalid @enderror"
+                                        class="form-control nz-mono @error('hourly_rate') is-invalid @enderror"
                                         placeholder="5000"
                                         min="1000"
                                         step="500"
@@ -67,8 +67,8 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="member_hourly_rate" class="form-label fw-semibold">
-                                    Tarif Member / Jam <span class="text-muted fw-normal">(Opsional)</span>
+                                <label for="member_hourly_rate" class="form-label fw-semibold small text-secondary">
+                                    Tarif Member / Jam <span class="text-secondary fw-normal">(Opsional)</span>
                                 </label>
                                 <div class="input-group has-validation">
                                     <span class="input-group-text">Rp</span>
@@ -77,7 +77,7 @@
                                         name="member_hourly_rate"
                                         id="member_hourly_rate"
                                         value="{{ old('member_hourly_rate') }}"
-                                        class="form-control @error('member_hourly_rate') is-invalid @enderror"
+                                        class="form-control nz-mono @error('member_hourly_rate') is-invalid @enderror"
                                         placeholder="4000"
                                         min="500"
                                         step="500"
@@ -93,8 +93,8 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="description" class="form-label fw-semibold">
-                                Deskripsi <span class="text-muted fw-normal">(Opsional)</span>
+                            <label for="description" class="form-label fw-semibold small text-secondary">
+                                Deskripsi <span class="text-secondary fw-normal">(Opsional)</span>
                             </label>
                             <textarea
                                 name="description"
@@ -109,11 +109,11 @@
                             @enderror
                         </div>
 
-                        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                            <a href="{{ route('pc-categories.index') }}" class="btn btn-light border px-4">
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top border-secondary border-opacity-25">
+                            <a href="{{ route('pc-categories.index') }}" class="btn btn-light px-4">
                                 Batal
                             </a>
-                            <button type="submit" class="btn btn-primary px-4">
+                            <button type="submit" class="btn nz-btn-cyber px-4 fw-semibold">
                                 <i class="bi bi-save me-1"></i> Simpan Kategori
                             </button>
                         </div>

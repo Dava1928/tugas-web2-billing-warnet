@@ -1634,6 +1634,274 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
+   NETZONE Executive Telemetry, Financial Analytics & Data Consoles (Fase 9D)
+   ========================================================================== */
+
+/* Executive Telemetry KPI Card */
+.nz-kpi-card {
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.95rem;
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-card);
+    transition: transform 0.22s var(--nz-ease), border-color 0.22s var(--nz-ease), box-shadow 0.22s var(--nz-ease);
+}
+
+.nz-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--nz-border-strong);
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-elevated);
+}
+
+.nz-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.nz-kpi-icon.is-cyan {
+    background-color: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.36);
+    color: var(--nz-cyan);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.16);
+}
+
+.nz-kpi-icon.is-emerald {
+    background-color: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    color: #34d399;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.16);
+}
+
+.nz-kpi-icon.is-violet {
+    background-color: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(139, 92, 246, 0.42);
+    color: #c4b5fd;
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.18);
+}
+
+.nz-kpi-icon.is-amber {
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #fbbf24;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.16);
+}
+
+.nz-kpi-label {
+    font-family: var(--nz-font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--nz-text-secondary);
+}
+
+.nz-kpi-value {
+    font-family: var(--nz-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.nz-kpi-meta {
+    font-size: 0.78rem;
+    color: var(--nz-text-muted);
+}
+
+/* Revenue Composition Split Bar */
+.nz-split-bar {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background-color: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--nz-border);
+    overflow: hidden;
+    display: flex;
+}
+
+.nz-split-segment {
+    height: 100%;
+    transition: width 0.35s var(--nz-ease);
+}
+
+.nz-split-segment.is-pc-segment {
+    background: linear-gradient(90deg, var(--nz-cyan), #38bdf8);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+}
+
+.nz-split-segment.is-fnb-segment {
+    background: linear-gradient(90deg, var(--nz-violet), #a855f7);
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+}
+
+/* High-Density Data Console Table */
+.nz-table-console {
+    border-top: 1px solid var(--nz-border);
+    background-color: var(--nz-surface-card);
+}
+
+.nz-table-console .table {
+    margin-bottom: 0;
+}
+
+.nz-table-console .table thead th {
+    background-color: var(--nz-surface-elevated) !important;
+    color: var(--nz-text-secondary) !important;
+    border-bottom: 1px solid var(--nz-border-strong);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.nz-table-console .table tbody td {
+    border-bottom: 1px solid var(--nz-border);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.nz-table-console .table tbody tr {
+    transition: background-color 0.16s var(--nz-ease);
+}
+
+.nz-table-console .table tbody tr:hover > td:first-child {
+    box-shadow: inset 3px 0 0 var(--nz-cyan);
+}
+
+.nz-action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+}
+
+/* Console Filter & Instant Search Toolbar */
+.nz-console-toolbar {
+    background-color: rgba(10, 15, 29, 0.72);
+    border-bottom: 1px solid var(--nz-border);
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.nz-console-search {
+    min-width: 220px;
+    max-width: 340px;
+    flex: 1 1 250px;
+}
+
+.nz-count-badge {
+    font-family: var(--nz-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    background-color: rgba(0, 240, 255, 0.1);
+    border: 1px solid var(--nz-border-cyan);
+    color: var(--nz-cyan);
+    white-space: nowrap;
+}
+
+/* Domain-Specific Micro-Widgets */
+.nz-avatar-chip {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--nz-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    background-color: rgba(0, 240, 255, 0.14);
+    border: 1px solid rgba(0, 240, 255, 0.42);
+    color: var(--nz-cyan);
+}
+
+.nz-avatar-chip.is-operator {
+    background-color: rgba(0, 240, 255, 0.14);
+    border-color: rgba(0, 240, 255, 0.42);
+    color: var(--nz-cyan);
+}
+
+.nz-avatar-chip.is-member {
+    background-color: rgba(139, 92, 246, 0.18);
+    border-color: rgba(139, 92, 246, 0.48);
+    color: #d8b4fe;
+}
+
+.nz-spec-text {
+    max-width: 280px;
+    font-size: 0.82rem;
+    color: var(--nz-text-secondary);
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.nz-stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.72rem;
+    border-radius: 999px;
+    font-family: var(--nz-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.nz-stock-badge.is-healthy {
+    background-color: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    color: #6ee7b7;
+}
+
+.nz-stock-badge.is-low {
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    color: #fcd34d;
+}
+
+.nz-stock-badge.is-empty {
+    background-color: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+}
+
+.nz-date-preset {
+    border: 1px solid var(--nz-border-strong);
+    background-color: var(--nz-surface-elevated);
+    color: var(--nz-text-secondary);
+    border-radius: 999px;
+    padding: 0.32rem 0.78rem;
+    font-family: var(--nz-font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s var(--nz-ease), background-color 0.18s var(--nz-ease), color 0.18s var(--nz-ease);
+}
+
+.nz-date-preset:hover,
+.nz-date-preset.is-active {
+    background-color: rgba(0, 240, 255, 0.14);
+    border-color: var(--nz-cyan);
+    color: var(--nz-cyan);
+}
+
+/* ==========================================================================
    Print Isolation Engine (@media print)
    Menetralkan tema gelap menjadi cetak putih bersih kontras tinggi
    ========================================================================== */
@@ -1672,8 +1940,10 @@ h1, h2, h3, h4, h5, h6,
 
     .card,
     .nz-card,
+    .nz-kpi-card,
     .stat-card,
     .nz-hud-pit,
+    .nz-table-console,
     .card-header,
     .card-footer,
     .bg-white,
@@ -1685,10 +1955,32 @@ h1, h2, h3, h4, h5, h6,
         box-shadow: none !important;
     }
 
+    .nz-kpi-value,
+    .nz-kpi-label,
+    .nz-kpi-meta {
+        color: #000000 !important;
+    }
+
+    .nz-split-bar {
+        background: #e2e8f0 !important;
+        border-color: #64748b !important;
+    }
+
+    .nz-split-segment.is-pc-segment {
+        background: #0284c7 !important;
+        box-shadow: none !important;
+    }
+
+    .nz-split-segment.is-fnb-segment {
+        background: #7c3aed !important;
+        box-shadow: none !important;
+    }
+
     .table,
     .table th,
     .table td,
     .table-light,
+    .nz-table-console .table thead th,
     .table tfoot th,
     .table tfoot td {
         background: #ffffff !important;

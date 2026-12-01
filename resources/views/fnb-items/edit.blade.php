@@ -6,9 +6,9 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-3">
-                <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                    <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+            <div class="nz-card overflow-hidden">
+                <div class="card-header py-3 px-4 d-flex align-items-center justify-content-between">
+                    <h2 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
                         <i class="bi bi-pencil-square text-warning"></i>
                         <span>Edit Menu: {{ $fnbItem->name }}</span>
                     </h2>
@@ -23,7 +23,7 @@
                         @method('PUT')
 
                         <div class="mb-3">
-                            <label for="name" class="form-label fw-semibold">
+                            <label for="name" class="form-label fw-semibold small text-secondary">
                                 Nama Menu <span class="text-danger">*</span>
                             </label>
                             <input
@@ -43,7 +43,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="category" class="form-label fw-semibold">
+                            <label for="category" class="form-label fw-semibold small text-secondary">
                                 Kategori <span class="text-danger">*</span>
                             </label>
                             <select
@@ -53,15 +53,9 @@
                                 required
                             >
                                 <option value="">-- Pilih Kategori --</option>
-                                <option value="makanan" {{ old('category', $fnbItem->category) === 'makanan' ? 'selected' : '' }}>
-                                    🍳 Makanan
-                                </option>
-                                <option value="minuman" {{ old('category', $fnbItem->category) === 'minuman' ? 'selected' : '' }}>
-                                    🥤 Minuman
-                                </option>
-                                <option value="snack"   {{ old('category', $fnbItem->category) === 'snack'   ? 'selected' : '' }}>
-                                    🍿 Snack
-                                </option>
+                                <option value="makanan" {{ old('category', $fnbItem->category) === 'makanan' ? 'selected' : '' }}>Makanan</option>
+                                <option value="minuman" {{ old('category', $fnbItem->category) === 'minuman' ? 'selected' : '' }}>Minuman</option>
+                                <option value="snack"   {{ old('category', $fnbItem->category) === 'snack'   ? 'selected' : '' }}>Snack</option>
                             </select>
                             @error('category')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -69,7 +63,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="price" class="form-label fw-semibold">
+                            <label for="price" class="form-label fw-semibold small text-secondary">
                                 Harga Satuan <span class="text-danger">*</span>
                             </label>
                             <div class="input-group has-validation">
@@ -79,7 +73,7 @@
                                     name="price"
                                     id="price"
                                     value="{{ old('price', $fnbItem->price) }}"
-                                    class="form-control @error('price') is-invalid @enderror"
+                                    class="form-control nz-mono @error('price') is-invalid @enderror"
                                     placeholder="12000"
                                     min="500"
                                     step="500"
@@ -93,7 +87,7 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="stock" class="form-label fw-semibold">
+                            <label for="stock" class="form-label fw-semibold small text-secondary">
                                 Stok Terkini <span class="text-danger">*</span>
                             </label>
                             <div class="input-group has-validation">
@@ -102,7 +96,7 @@
                                     name="stock"
                                     id="stock"
                                     value="{{ old('stock', $fnbItem->stock) }}"
-                                    class="form-control @error('stock') is-invalid @enderror"
+                                    class="form-control nz-mono @error('stock') is-invalid @enderror"
                                     placeholder="20"
                                     min="0"
                                     required
@@ -112,32 +106,31 @@
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="form-text">
-                                Isi <strong>0</strong> jika stok habis.
-                                Stok &le; 5 akan ditandai sebagai "Menipis" di halaman daftar.
+                            <div class="form-text mb-2">
+                                Isi <strong>0</strong> jika stok habis. Stok &le; 10 akan ditandai sebagai menipis.
                             </div>
 
                             @if($fnbItem->stock === 0)
-                                <div class="mt-2 p-2 rounded bg-danger bg-opacity-10 border border-danger border-opacity-25 small text-danger d-flex align-items-center gap-2">
-                                    <i class="bi bi-x-circle-fill"></i>
-                                    Stok saat ini: <strong>Habis</strong>. Silakan perbarui untuk melanjutkan penjualan.
-                                </div>
-                            @elseif($fnbItem->stock <= 5)
-                                <div class="mt-2 p-2 rounded bg-warning bg-opacity-10 border border-warning border-opacity-25 small text-warning d-flex align-items-center gap-2">
-                                    <i class="bi bi-exclamation-triangle-fill"></i>
-                                    Stok saat ini: <strong>{{ $fnbItem->stock }}</strong> (menipis). Pertimbangkan untuk segera restok.
-                                </div>
+                                <span class="nz-stock-badge is-empty">
+                                    <span class="nz-led-dot is-crimson"></span>
+                                    <span>Stok saat ini: Habis (0)</span>
+                                </span>
+                            @elseif($fnbItem->stock <= 10)
+                                <span class="nz-stock-badge is-low">
+                                    <span class="nz-led-dot is-amber"></span>
+                                    <span>Stok saat ini: Menipis ({{ $fnbItem->stock }})</span>
+                                </span>
                             @else
-                                <div class="mt-2 p-2 rounded bg-success bg-opacity-10 border border-success border-opacity-25 small text-success d-flex align-items-center gap-2">
-                                    <i class="bi bi-check-circle-fill"></i>
-                                    Stok saat ini: <strong>{{ $fnbItem->stock }}</strong> (tersedia).
-                                </div>
+                                <span class="nz-stock-badge is-healthy">
+                                    <span class="nz-led-dot is-emerald"></span>
+                                    <span>Stok saat ini: Stok Aman ({{ $fnbItem->stock }})</span>
+                                </span>
                             @endif
                         </div>
 
-                        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                            <a href="{{ route('fnb-items.index') }}" class="btn btn-light border px-4">Batal</a>
-                            <button type="submit" class="btn btn-primary px-4">
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top border-secondary border-opacity-25">
+                            <a href="{{ route('fnb-items.index') }}" class="btn btn-light px-4">Batal</a>
+                            <button type="submit" class="btn nz-btn-cyber px-4 fw-semibold">
                                 <i class="bi bi-save me-1"></i> Simpan Perubahan
                             </button>
                         </div>

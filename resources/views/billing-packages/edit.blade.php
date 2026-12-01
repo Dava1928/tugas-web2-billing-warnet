@@ -6,9 +6,9 @@
 @section('content')
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-3">
-                <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
-                    <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+            <div class="nz-card overflow-hidden">
+                <div class="card-header py-3 px-4 d-flex align-items-center justify-content-between">
+                    <h2 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
                         <i class="bi bi-pencil-square text-warning"></i>
                         <span>Edit Paket: {{ $billingPackage->name }}</span>
                     </h2>
@@ -23,7 +23,7 @@
                         @method('PUT')
 
                         <div class="mb-3">
-                            <label for="pc_category_id" class="form-label fw-semibold">
+                            <label for="pc_category_id" class="form-label fw-semibold small text-secondary">
                                 Kategori PC <span class="text-danger">*</span>
                             </label>
                             <select
@@ -49,7 +49,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="name" class="form-label fw-semibold">
+                            <label for="name" class="form-label fw-semibold small text-secondary">
                                 Nama Paket <span class="text-danger">*</span>
                             </label>
                             <input
@@ -70,7 +70,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="duration_minutes" class="form-label fw-semibold">
+                            <label for="duration_minutes" class="form-label fw-semibold small text-secondary">
                                 Durasi Paket (Menit) <span class="text-danger">*</span>
                             </label>
                             <div class="input-group has-validation">
@@ -79,7 +79,7 @@
                                     name="duration_minutes"
                                     id="duration_minutes"
                                     value="{{ old('duration_minutes', $billingPackage->duration_minutes) }}"
-                                    class="form-control @error('duration_minutes') is-invalid @enderror"
+                                    class="form-control nz-mono @error('duration_minutes') is-invalid @enderror"
                                     placeholder="180"
                                     min="15"
                                     max="1440"
@@ -91,20 +91,20 @@
                                 @enderror
                             </div>
                             <div class="mt-2 d-flex flex-wrap gap-2">
-                                <span class="text-muted small me-1 align-self-center">Shortcut:</span>
+                                <span class="text-secondary small me-1 align-self-center">Shortcut:</span>
                                 @foreach([60 => '1 Jam', 120 => '2 Jam', 180 => '3 Jam', 300 => '5 Jam', 360 => '6 Jam', 720 => '12 Jam'] as $min => $label)
                                     <button
                                         type="button"
-                                        class="btn btn-outline-secondary btn-sm duration-shortcut"
-                                        data-minutes="{{ $min }}"
+                                        class="nz-preset-chip"
+                                        data-duration-minutes="{{ $min }}"
                                     >{{ $label }}</button>
                                 @endforeach
                             </div>
-                            <div id="duration_preview" class="form-text text-primary fw-semibold mt-1"></div>
+                            <div id="duration_preview" class="form-text text-info fw-semibold nz-mono mt-1"></div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="price" class="form-label fw-semibold">
+                            <label for="price" class="form-label fw-semibold small text-secondary">
                                 Harga Paket <span class="text-danger">*</span>
                             </label>
                             <div class="input-group has-validation">
@@ -114,7 +114,7 @@
                                     name="price"
                                     id="price"
                                     value="{{ old('price', $billingPackage->price) }}"
-                                    class="form-control @error('price') is-invalid @enderror"
+                                    class="form-control nz-mono @error('price') is-invalid @enderror"
                                     placeholder="13000"
                                     min="1000"
                                     step="500"
@@ -137,16 +137,16 @@
                                     value="1"
                                     {{ old('is_active', $billingPackage->is_active ? '1' : '0') === '1' ? 'checked' : '' }}
                                 >
-                                <label class="form-check-label fw-semibold" for="is_active">
+                                <label class="form-check-label fw-semibold text-white" for="is_active">
                                     Paket Aktif Ditampilkan
                                 </label>
                             </div>
                             <div class="form-text">Paket yang nonaktif tidak akan muncul sebagai pilihan saat membuat sesi billing baru.</div>
                         </div>
 
-                        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
-                            <a href="{{ route('billing-packages.index') }}" class="btn btn-light border px-4">Batal</a>
-                            <button type="submit" class="btn btn-primary px-4">
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top border-secondary border-opacity-25">
+                            <a href="{{ route('billing-packages.index') }}" class="btn btn-light px-4">Batal</a>
+                            <button type="submit" class="btn nz-btn-cyber px-4 fw-semibold">
                                 <i class="bi bi-save me-1"></i> Simpan Perubahan
                             </button>
                         </div>
@@ -158,63 +158,5 @@
 @endsection
 
 @push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const durationInput   = document.getElementById('duration_minutes');
-        const durationPreview = document.getElementById('duration_preview');
-        const priceInput      = document.getElementById('price');
-        const pricePreview    = document.getElementById('price_preview');
-        const categorySelect  = document.getElementById('pc_category_id');
-
-        function getHourlyRate() {
-            const opt = categorySelect.options[categorySelect.selectedIndex];
-            return opt ? parseInt(opt.getAttribute('data-rate') || '0', 10) : 0;
-        }
-
-        function updateDurationPreview() {
-            const mins  = parseInt(durationInput.value, 10);
-            if (!mins || mins < 1) { durationPreview.textContent = ''; return; }
-            const hours = Math.floor(mins / 60);
-            const rem   = mins % 60;
-            let label   = mins + ' menit';
-            if (hours > 0 && rem === 0) label += ' = ' + hours + ' jam';
-            else if (hours > 0)         label += ' = ' + hours + ' jam ' + rem + ' menit';
-            durationPreview.textContent = '→ ' + label;
-            updatePricePreview();
-        }
-
-        function updatePricePreview() {
-            const mins  = parseInt(durationInput.value, 10);
-            const price = parseInt(priceInput.value, 10);
-            const rate  = getHourlyRate();
-            if (!mins || !rate) { pricePreview.textContent = ''; return; }
-            const regularCost = Math.round((mins / 60) * rate);
-            if (!price) { pricePreview.textContent = 'Tarif reguler untuk durasi ini: Rp ' + regularCost.toLocaleString('id-ID'); return; }
-            const saving = regularCost - price;
-            if (saving > 0) {
-                pricePreview.className = 'form-text text-success fw-semibold mt-1';
-                pricePreview.textContent = '✓ Hemat Rp ' + saving.toLocaleString('id-ID') + ' dibanding tarif reguler (Rp ' + regularCost.toLocaleString('id-ID') + ')';
-            } else if (saving < 0) {
-                pricePreview.className = 'form-text text-danger mt-1';
-                pricePreview.textContent = '⚠ Harga paket lebih mahal Rp ' + Math.abs(saving).toLocaleString('id-ID') + ' dari tarif reguler (Rp ' + regularCost.toLocaleString('id-ID') + ')';
-            } else {
-                pricePreview.className = 'form-text text-muted mt-1';
-                pricePreview.textContent = 'Sama dengan tarif reguler (Rp ' + regularCost.toLocaleString('id-ID') + ')';
-            }
-        }
-
-        document.querySelectorAll('.duration-shortcut').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                durationInput.value = this.getAttribute('data-minutes');
-                updateDurationPreview();
-            });
-        });
-
-        durationInput.addEventListener('input', updateDurationPreview);
-        priceInput.addEventListener('input', updatePricePreview);
-        categorySelect.addEventListener('change', updatePricePreview);
-
-        updateDurationPreview();
-    });
-</script>
+    <script src="{{ asset('js/data-console.js') }}"></script>
 @endpush
