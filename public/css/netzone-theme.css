@@ -940,6 +940,402 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ==========================================================================
+   NETZONE Auth Portal — Asymmetrical Split-Screen & Tactical Controls (9B)
+   ========================================================================== */
+
+.nz-auth-shell {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.nz-auth-showcase {
+    position: relative;
+    background-color: #070b15;
+    background-image:
+        radial-gradient(circle at 12% 16%, rgba(0, 240, 255, 0.12) 0%, transparent 44%),
+        radial-gradient(circle at 88% 86%, rgba(139, 92, 246, 0.14) 0%, transparent 46%),
+        radial-gradient(rgba(0, 240, 255, 0.22) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.065) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 40px 40px;
+    border-bottom: 1px solid var(--nz-border-strong);
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.nz-auth-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background-color: rgba(0, 240, 255, 0.08);
+    border: 1px solid var(--nz-border-cyan);
+    font-family: var(--nz-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--nz-cyan);
+    text-transform: uppercase;
+}
+
+.nz-auth-headline {
+    font-family: var(--nz-font-display);
+    font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+}
+
+.nz-auth-headline-accent {
+    color: var(--nz-cyan);
+}
+
+.nz-auth-lead {
+    color: var(--nz-text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    max-width: 540px;
+}
+
+.nz-auth-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+}
+
+.nz-auth-feature-card {
+    background-color: rgba(15, 22, 41, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--nz-border);
+    box-shadow: var(--nz-specular-top);
+    border-radius: 0.85rem;
+    padding: 1rem 1.15rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+    transition: transform 0.22s var(--nz-ease), border-color 0.22s var(--nz-ease), box-shadow 0.22s var(--nz-ease);
+}
+
+.nz-auth-feature-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--nz-border-cyan);
+    box-shadow: var(--nz-specular-top), 0 0 22px rgba(0, 240, 255, 0.14);
+}
+
+.nz-auth-feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    background-color: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.36);
+    color: var(--nz-cyan);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.16);
+}
+
+.nz-auth-feature-icon.is-violet {
+    background-color: rgba(139, 92, 246, 0.14);
+    border-color: rgba(139, 92, 246, 0.45);
+    color: #c4b5fd;
+    box-shadow: 0 0 14px rgba(139, 92, 246, 0.2);
+}
+
+.nz-auth-feature-icon.is-emerald {
+    background-color: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #6ee7b7;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.18);
+}
+
+.nz-auth-spec-readout {
+    font-family: var(--nz-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--nz-cyan);
+    text-transform: uppercase;
+    margin-top: 0.35rem;
+}
+
+.nz-auth-ticker {
+    background-color: rgba(5, 8, 16, 0.85);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.75rem;
+    padding: 0.7rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    font-family: var(--nz-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: var(--nz-text-secondary);
+}
+
+.nz-auth-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+
+.nz-auth-console {
+    flex: 1 1 auto;
+    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.045) 0%, transparent 58%);
+}
+
+.nz-auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: auto 0;
+    background-color: var(--nz-surface-card);
+    border: 1px solid var(--nz-border);
+    border-radius: 1rem;
+    box-shadow: var(--nz-specular-top), var(--nz-shadow-elevated);
+    overflow: hidden;
+    animation: nz-content-reveal 260ms var(--nz-ease) both;
+}
+
+.nz-auth-laser-bar {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--nz-cyan) 0%, #3b82f6 50%, var(--nz-violet) 100%);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+}
+
+.nz-auth-kicker {
+    font-family: var(--nz-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--nz-cyan);
+    text-transform: uppercase;
+}
+
+/* 1-Click Demo Role Switcher */
+.nz-demo-box {
+    background-color: rgba(10, 15, 29, 0.75);
+    border: 1px solid var(--nz-border);
+    border-radius: 0.8rem;
+    padding: 0.9rem;
+}
+
+.nz-role-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.nz-role-pill {
+    border: 1px solid var(--nz-border-strong);
+    background-color: var(--nz-surface-elevated);
+    color: var(--nz-text-secondary);
+    border-radius: 0.65rem;
+    padding: 0.55rem 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: var(--nz-font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    cursor: pointer;
+    transition: transform 0.16s var(--nz-ease), border-color 0.2s var(--nz-ease), box-shadow 0.2s var(--nz-ease), background-color 0.2s var(--nz-ease), color 0.2s var(--nz-ease);
+}
+
+.nz-role-pill:hover {
+    transform: translateY(-1px);
+    color: #ffffff;
+}
+
+.nz-role-pill.is-admin:hover,
+.nz-role-pill.is-admin.is-active {
+    background-color: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.65);
+    color: #fca5a5;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+}
+
+.nz-role-pill.is-operator:hover,
+.nz-role-pill.is-operator.is-active {
+    background-color: rgba(0, 240, 255, 0.14);
+    border-color: var(--nz-cyan);
+    color: var(--nz-cyan);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.24);
+}
+
+.nz-role-pill.is-member:hover,
+.nz-role-pill.is-member.is-active {
+    background-color: rgba(139, 92, 246, 0.2);
+    border-color: rgba(139, 92, 246, 0.7);
+    color: #d8b4fe;
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
+}
+
+.nz-demo-feedback {
+    margin-top: 0.65rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 0.55rem;
+    background-color: rgba(22, 32, 58, 0.65);
+    border: 1px dashed var(--nz-border-strong);
+    font-size: 0.76rem;
+    color: var(--nz-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.nz-demo-feedback.is-filled {
+    background-color: rgba(16, 185, 129, 0.1);
+    border-style: solid;
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #6ee7b7;
+}
+
+/* Tactical Input Group & Password Toggle */
+.nz-input-group {
+    display: flex;
+    align-items: stretch;
+    background-color: var(--nz-surface-elevated);
+    border: 1px solid var(--nz-border-strong);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    transition: border-color 0.2s var(--nz-ease), box-shadow 0.2s var(--nz-ease), background-color 0.2s var(--nz-ease);
+}
+
+.nz-input-group:focus-within {
+    background-color: #192544;
+    border-color: var(--nz-border-cyan);
+    box-shadow: 0 0 0 0.2rem rgba(0, 240, 255, 0.16);
+}
+
+.nz-input-group.is-invalid {
+    border-color: rgba(239, 68, 68, 0.75);
+}
+
+.nz-input-group.is-invalid:focus-within {
+    box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.18);
+}
+
+.nz-input-group .nz-input-addon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.85rem;
+    background-color: rgba(10, 15, 29, 0.65);
+    border-right: 1px solid var(--nz-border);
+    color: var(--nz-text-secondary);
+    flex-shrink: 0;
+}
+
+.nz-input-group .form-control {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--nz-text-primary);
+    border-radius: 0;
+    padding-top: 0.62rem;
+    padding-bottom: 0.62rem;
+}
+
+.nz-input-group .form-control:focus {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.nz-password-toggle {
+    border: 0;
+    border-left: 1px solid var(--nz-border);
+    background-color: transparent;
+    color: var(--nz-text-secondary);
+    padding: 0 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.18s var(--nz-ease), background-color 0.18s var(--nz-ease);
+}
+
+.nz-password-toggle:hover {
+    color: var(--nz-cyan);
+    background-color: rgba(0, 240, 255, 0.08);
+}
+
+/* Password Strength Meter */
+.nz-strength-meter {
+    margin-top: 0.5rem;
+}
+
+.nz-w-0 {
+    width: 0%;
+}
+
+.nz-progress-fill.is-weak {
+    background: linear-gradient(90deg, var(--nz-crimson), #f87171);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+}
+
+.nz-progress-fill.is-fair {
+    background: linear-gradient(90deg, var(--nz-amber), #fbbf24);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+.nz-progress-fill.is-good {
+    background: linear-gradient(90deg, var(--nz-cyan), #38bdf8);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.nz-progress-fill.is-strong {
+    background: linear-gradient(90deg, var(--nz-emerald), #34d399);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+}
+
+@media (min-width: 992px) {
+    .nz-auth-shell {
+        flex-direction: row;
+    }
+
+    .nz-auth-showcase {
+        flex: 0 0 56%;
+        width: 56%;
+        min-height: 100vh;
+        border-bottom: 0;
+        border-right: 1px solid var(--nz-border-strong);
+        box-shadow: inset -1px 0 0 rgba(0, 240, 255, 0.12);
+        padding: 2.5rem 3rem;
+    }
+
+    .nz-auth-console {
+        flex: 0 0 44%;
+        width: 44%;
+        min-height: 100vh;
+        max-height: 100vh;
+        overflow-y: auto;
+        padding: 2.25rem 2rem;
+    }
+}
+
+/* ==========================================================================
    Print Isolation Engine (@media print)
    Menetralkan tema gelap menjadi cetak putih bersih kontras tinggi
    ========================================================================== */
