@@ -8,11 +8,19 @@
 [![Bootstrap 5.3.3](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
 
+## 1. Nama Aplikasi
+
+**NETZONE BILLING — Arena Telemetry & Internet Cafe Management System**
+
+Projek Akhir Pemrograman Web 2 — S1 Teknik Informatika, Universitas Pamulang.
+
+## 2. Deskripsi Aplikasi & Fitur per Role
+
 NETZONE BILLING menyelesaikan masalah operasional warnet yang biasanya tersebar antara pencatatan unit, penghitungan durasi dan tarif secara manual, transaksi kantin, serta rekap pendapatan. Aplikasi berbasis Laravel 12 ini menggabungkan seluruh alur tersebut dalam satu sistem kasir dan telemetri yang responsif.
 
 Fitur inti mencakup **Arena Floor Map** untuk status unit PC, argometer billing real-time, diferensiasi tarif Member dan Non-Member, pengelolaan stok F&B secara atomik, struk dual-mode yang aman dicetak, serta laporan pendapatan dan audit transaksi.
 
-## Arsitektur dan keunggulan teknis
+### Arsitektur dan keunggulan teknis
 
 - **NETZONE OS (Obsidian Telemetry):** sistem desain bertema arena esports dengan hierarki permukaan, indikator status, dan tampilan data yang mudah dipindai operator.
 - **Zero Inline CSS:** presentasi terpusat di `public/css/netzone-theme.css`; Blade tidak memuat atribut `style` atau tag `<style>`.
@@ -23,7 +31,7 @@ Fitur inti mencakup **Arena Floor Map** untuk status unit PC, argometer billing 
 - **Dual-Mode Print-Safe Esports Receipt:** struk bergaya kartu esports/nota termal dengan kontrol cetak yang disembunyikan saat dicetak atau disimpan sebagai PDF.
 - **Kontrol akses berbasis peran:** akses aplikasi dibedakan untuk Admin, Operator, dan Member.
 
-## Matriks fitur
+### Matriks fitur per Role
 
 | Peran | Fitur utama |
 | --- | --- |
@@ -31,7 +39,7 @@ Fitur inti mencakup **Arena Floor Map** untuk status unit PC, argometer billing 
 | **Operator Kasir** | Memantau peta unit arena, memulai sesi untuk tamu atau member dengan mode open/package, menambahkan dan mengelola pesanan F&B, melakukan checkout, serta mencetak struk. |
 | **Member — Gamer Arena Lobby** | Mengakses dashboard member, melihat riwayat sesi pribadi, dan membuka struk transaksi yang tersedia. Member juga dapat membuat akun melalui halaman registrasi. |
 
-## Skema database
+### Skema database
 
 Aplikasi menggunakan tujuh tabel domain utama berikut. Seluruh foreign key dan nama tabel mengikuti skema proyek.
 
@@ -45,7 +53,7 @@ Aplikasi menggunakan tujuh tabel domain utama berikut. Seluruh foreign key dan n
 | `billing_sessions` | Invoice dan transaksi sesi; menghubungkan unit PC, operator (`user_id`), member opsional, serta paket opsional, dengan rincian waktu, biaya, status sesi, dan pembayaran. |
 | `session_fnb_orders` | Baris pesanan F&B yang terhubung ke `billing_sessions` dan `fnb_items`; menyimpan kuantitas, harga saat pemesanan, subtotal, dan status pengantaran. |
 
-## Instalasi lokal
+## 3. Langkah Instalasi Lokal
 
 ### Prasyarat
 
@@ -104,7 +112,7 @@ Aplikasi menggunakan tujuh tabel domain utama berikut. Seluruh foreign key dan n
 
    Buka alamat yang ditampilkan Artisan, biasanya `http://127.0.0.1:8000`.
 
-### Akun demo
+### 4. Tabel Akun Login Contoh
 
 Seeder membuat akun demo berikut dengan kata sandi yang sama. Kredensial ini hanya untuk lingkungan lokal/demo; ganti atau hapus sebelum aplikasi dipublikasikan.
 
