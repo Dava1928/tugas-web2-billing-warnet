@@ -1,59 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NETZONE BILLING — Arena Telemetry & Internet Cafe Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Projek Akhir Pemrograman Web 2 — S1 Teknik Informatika, Universitas Pamulang**
 
-## About Laravel
+[![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap 5.3.3](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![Vanilla JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=111111)](https://developer.mozilla.org/docs/Web/JavaScript)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+NETZONE BILLING menyelesaikan masalah operasional warnet yang biasanya tersebar antara pencatatan unit, penghitungan durasi dan tarif secara manual, transaksi kantin, serta rekap pendapatan. Aplikasi berbasis Laravel 12 ini menggabungkan seluruh alur tersebut dalam satu sistem kasir dan telemetri yang responsif.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Fitur inti mencakup **Arena Floor Map** untuk status unit PC, argometer billing real-time, diferensiasi tarif Member dan Non-Member, pengelolaan stok F&B secara atomik, struk dual-mode yang aman dicetak, serta laporan pendapatan dan audit transaksi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Arsitektur dan keunggulan teknis
 
-## Learning Laravel
+- **NETZONE OS (Obsidian Telemetry):** sistem desain bertema arena esports dengan hierarki permukaan, indikator status, dan tampilan data yang mudah dipindai operator.
+- **Zero Inline CSS:** presentasi terpusat di `public/css/netzone-theme.css`; Blade tidak memuat atribut `style` atau tag `<style>`.
+- **100% Decoupled Vanilla JS:** interaksi sisi klien dipisahkan ke berkas JavaScript dan ditautkan melalui `id` serta atribut `data-*`.
+- **Transaksi atomik:** mulai sesi, checkout, dan perubahan stok F&B menggunakan transaksi database serta `lockForUpdate()` untuk menjaga konsistensi saat ada permintaan bersamaan.
+- **Tarif Member konsisten:** Open Billing memakai tarif member kategori; harga paket Member dihitung proporsional dari rasio tarif per jam dan disimpan pada sesi. Tarif kategori tidak dapat diubah saat masih ada sesi aktif.
+- **Argometer real-time:** timer sesi dan estimasi biaya diperbarui di browser tanpa memuat ulang halaman.
+- **Dual-Mode Print-Safe Esports Receipt:** struk bergaya kartu esports/nota termal dengan kontrol cetak yang disembunyikan saat dicetak atau disimpan sebagai PDF.
+- **Kontrol akses berbasis peran:** akses aplikasi dibedakan untuk Admin, Operator, dan Member.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Matriks fitur
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Peran | Fitur utama |
+| --- | --- |
+| **Admin** | Mengelola kategori PC, unit komputer, paket billing, menu dan stok F&B, akun operator serta member; memantau billing dan membuka laporan finansial. |
+| **Operator Kasir** | Memantau peta unit arena, memulai sesi untuk tamu atau member dengan mode open/package, menambahkan dan mengelola pesanan F&B, melakukan checkout, serta mencetak struk. |
+| **Member — Gamer Arena Lobby** | Mengakses dashboard member, melihat riwayat sesi pribadi, dan membuka struk transaksi yang tersedia. Member juga dapat membuat akun melalui halaman registrasi. |
 
-## Laravel Sponsors
+## Skema database
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Aplikasi menggunakan tujuh tabel domain utama berikut. Seluruh foreign key dan nama tabel mengikuti skema proyek.
 
-### Premium Partners
+| Tabel | Fungsi dan relasi |
+| --- | --- |
+| `users` | Identitas akun dengan peran `admin`, `operator`, atau `member`; dipakai sebagai operator sesi dan dapat menjadi member yang ditautkan ke billing. |
+| `pc_categories` | Kategori unit serta tarif per jam reguler dan member; menjadi induk bagi `computers` dan `billing_packages`. |
+| `computers` | Data unit PC, spesifikasi, kategori, dan status operasional (`available`, `in_use`, `maintenance`). |
+| `billing_packages` | Paket durasi dan harga untuk suatu kategori PC; dapat diaktifkan atau dinonaktifkan. |
+| `fnb_items` | Katalog makanan, minuman, dan snack beserta harga dan stok. |
+| `billing_sessions` | Invoice dan transaksi sesi; menghubungkan unit PC, operator (`user_id`), member opsional, serta paket opsional, dengan rincian waktu, biaya, status sesi, dan pembayaran. |
+| `session_fnb_orders` | Baris pesanan F&B yang terhubung ke `billing_sessions` dan `fnb_items`; menyimpan kuantitas, harga saat pemesanan, subtotal, dan status pengantaran. |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Instalasi lokal
 
-## Contributing
+### Prasyarat
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.2 atau lebih baru dengan ekstensi Laravel yang diperlukan.
+- Composer.
+- MySQL 8.0 atau lebih baru.
+- Node.js dan npm untuk proses build frontend.
 
-## Code of Conduct
+### Langkah instalasi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Clone repositori dan masuk ke direktori proyek:
 
-## Security Vulnerabilities
+   ```bash
+   git clone https://github.com/Dava1928/tugas-web2-billing-warnet.git
+   cd tugas-web2-billing-warnet
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+2. Pasang dependensi PHP dan salin konfigurasi contoh:
 
-## License
+   ```bash
+   composer install
+   cp .env.example .env
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   PowerShell:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Buat database MySQL bernama `billing_warnet`, lalu sesuaikan `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` dengan konfigurasi lokal. Nilai contoh host dan port adalah `127.0.0.1` dan `3306`.
+
+   ```sql
+   CREATE DATABASE billing_warnet CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+4. Buat application key, lalu jalankan migrasi dan seeder:
+
+   ```bash
+   php artisan key:generate
+   php artisan migrate --seed
+   ```
+
+5. Pasang dan build dependensi frontend:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+6. Jalankan aplikasi:
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka alamat yang ditampilkan Artisan, biasanya `http://127.0.0.1:8000`.
+
+### Akun demo
+
+Seeder membuat akun demo berikut dengan kata sandi yang sama. Kredensial ini hanya untuk lingkungan lokal/demo; ganti atau hapus sebelum aplikasi dipublikasikan.
+
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Admin | `admin@warnet.test` | `password` |
+| Operator Kasir | `operator@warnet.test` | `password` |
+| Member | `member@warnet.test` | `password` |
+
+## Galeri UI
+
+Tempatkan tangkapan layar aplikasi di `docs/screenshots/`, lalu ganti placeholder nama berkas berikut dengan gambar hasil capture:
+
+| Tampilan | Placeholder |
+| --- | --- |
+| Dashboard NETZONE OS | `docs/screenshots/dashboard-netzone-os.png` |
+| Peta unit dan modal Mulai Sesi | `docs/screenshots/arena-billing.png` |
+| Detail sesi dan pengelolaan F&B | `docs/screenshots/session-fnb.png` |
+| Struk esports siap cetak | `docs/screenshots/print-safe-receipt.png` |

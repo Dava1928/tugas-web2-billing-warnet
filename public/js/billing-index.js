@@ -123,6 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalTariffPreview = document.getElementById('modalTariffPreview');
     const modalTariffSubtitle = document.getElementById('modalTariffSubtitle');
     const modalTariffAmount = document.getElementById('modalTariffAmount');
+    const modalMemberDiscountBadge = document.getElementById('modalMemberDiscountBadge');
 
     let currentCategoryId = '';
     let currentRegularRate = 0;
@@ -139,13 +140,34 @@ document.addEventListener('DOMContentLoaded', function () {
         if (packageEmptyNotice) packageEmptyNotice.textContent = '';
         packages.forEach((pkg) => {
             const option = document.createElement('option');
+            const regularPrice = Number(pkg.price || 0);
+            const memberPrice = Number(pkg.member_price === undefined ? regularPrice : pkg.member_price);
             option.value = pkg.id;
-            option.dataset.price = pkg.price;
+            option.dataset.rate = String(regularPrice);
+            option.dataset.memberRate = String(memberPrice);
+            option.dataset.price = String(regularPrice);
             option.dataset.duration = pkg.duration_minutes;
             option.dataset.name = pkg.name;
-            option.textContent = pkg.name + ' (' + pkg.duration_minutes + ' menit - ' + formatRupiah(pkg.price) + ')';
+            const memberPriceLabel = memberPrice < regularPrice
+                ? ' / Member ' + formatRupiah(memberPrice)
+                : '';
+            option.textContent = pkg.name + ' (' + pkg.duration_minutes + ' menit - Reguler ' + formatRupiah(regularPrice) + memberPriceLabel + ')';
             selectBillingPackage.appendChild(option);
         });
+    }
+
+    function updateMemberDiscountBadge(customerType, regularPrice, memberPrice) {
+        if (!modalMemberDiscountBadge) return;
+
+        const discount = regularPrice > 0 && memberPrice < regularPrice
+            ? Math.round(((regularPrice - memberPrice) / regularPrice) * 100)
+            : 0;
+        const showDiscount = customerType === 'member' && discount > 0;
+
+        modalMemberDiscountBadge.classList.toggle('d-none', !showDiscount);
+        if (showDiscount) {
+            modalMemberDiscountBadge.textContent = `Diskon Member ${discount}% • Hemat ${formatRupiah(regularPrice - memberPrice)}`;
+        }
     }
 
     function updateModalTariffPreview() {
@@ -159,19 +181,24 @@ document.addEventListener('DOMContentLoaded', function () {
         if (billingType === 'package') {
             const selectedOpt = selectBillingPackage ? selectBillingPackage.selectedOptions[0] : null;
             if (selectedOpt && selectedOpt.value) {
-                const pkgPrice = Number(selectedOpt.dataset.price || 0);
+                const regularPrice = Number(selectedOpt.dataset.rate || selectedOpt.dataset.price || 0);
+                const memberPrice = Number(selectedOpt.dataset.memberRate || regularPrice);
+                const pkgPrice = customerType === 'member' ? memberPrice : regularPrice;
                 const pkgDuration = Number(selectedOpt.dataset.duration || 0);
                 const pkgName = selectedOpt.dataset.name || 'Paket Waktu';
-                modalTariffSubtitle.textContent = `${pkgName} • ${pkgDuration} menit`;
+                modalTariffSubtitle.textContent = `${pkgName} • ${pkgDuration} menit • ${customerType === 'member' ? 'Harga Member' : 'Harga Reguler'}`;
                 modalTariffAmount.textContent = formatRupiah(pkgPrice);
+                updateMemberDiscountBadge(customerType, regularPrice, memberPrice);
             } else {
                 modalTariffSubtitle.textContent = 'Mode Paket Waktu';
                 modalTariffAmount.textContent = 'Pilih paket';
+                updateMemberDiscountBadge('guest', 0, 0);
             }
             return;
         }
 
         const activeRate = customerType === 'member' ? currentMemberRate : currentRegularRate;
+        updateMemberDiscountBadge(customerType, currentRegularRate, currentMemberRate);
         const rateLabel = customerType === 'member' ? 'Tarif Khusus Member' : 'Tarif Reguler';
         modalTariffSubtitle.textContent = `Open Billing • ${rateLabel}`;
         modalTariffAmount.textContent = `${formatRupiah(activeRate)} / jam`;
@@ -216,7 +243,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-action="open-start-modal"]').forEach((button) => {
         button.addEventListener('click', function () {
             currentCategoryId = this.dataset.categoryId || '';
-            currentRegularRate = Number(this.dataset.regularRate || 0);
+            currentRegularRate = Number(this.dataset.rate || this.dataset.regularRate || 0);
             currentMemberRate = Number(this.dataset.memberRate || currentRegularRate);
 
             if (modalComputerId) modalComputerId.value = this.dataset.pcId;

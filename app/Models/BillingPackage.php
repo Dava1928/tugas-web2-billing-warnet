@@ -40,4 +40,17 @@ class BillingPackage extends Model
     {
         return $this->hasMany(BillingSession::class);
     }
+
+    public function priceForMember(?PcCategory $category = null): int
+    {
+        $category ??= $this->category;
+        $regularRate = (int) ($category?->hourly_rate ?? 0);
+        $memberRate = (int) ($category?->member_hourly_rate ?? $regularRate);
+
+        if ($regularRate <= 0 || $memberRate <= 0 || $memberRate >= $regularRate) {
+            return (int) $this->price;
+        }
+
+        return (int) round(((int) $this->price * $memberRate) / $regularRate);
+    }
 }

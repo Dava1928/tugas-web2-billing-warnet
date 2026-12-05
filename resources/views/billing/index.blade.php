@@ -220,6 +220,7 @@
                                     data-pc-number="{{ $pc->pc_number }}"
                                     data-category-id="{{ $pc->pc_category_id }}"
                                     data-category-name="{{ $pc->category->name ?? '-' }}"
+                                    data-rate="{{ $regularRate }}"
                                     data-regular-rate="{{ $regularRate }}"
                                     data-member-rate="{{ $memberRate }}"
                                 >
@@ -354,6 +355,7 @@
     @endif
 </div>
 
+@push('modals')
 {{-- Modal Mulai Sesi --}}
 <div class="modal fade" id="startSessionModal" tabindex="-1" aria-labelledby="startSessionModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -383,7 +385,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold d-block small text-secondary">Tipe Pelanggan <span class="text-danger">*</span></label>
+                        <label for="customerTypeGuest" class="form-label fw-semibold d-block small text-secondary">Tipe Pelanggan <span class="text-danger">*</span></label>
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="customer_type" id="customerTypeGuest" value="guest" data-customer-type-toggle {{ old('customer_type', 'guest') === 'guest' ? 'checked' : '' }}>
                             <label class="btn btn-outline-info" for="customerTypeGuest"><i class="bi bi-person me-1"></i> Tamu / Reguler</label>
@@ -410,7 +412,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold d-block small text-secondary">Mode Billing <span class="text-danger">*</span></label>
+                        <label for="billingTypeOpen" class="form-label fw-semibold d-block small text-secondary">Mode Billing <span class="text-danger">*</span></label>
                         <div class="btn-group w-100" role="group">
                             <input type="radio" class="btn-check" name="billing_type" id="billingTypeOpen" value="open" data-billing-type-toggle {{ old('billing_type', 'open') === 'open' ? 'checked' : '' }}>
                             <label class="btn btn-outline-light" for="billingTypeOpen"><i class="bi bi-stopwatch me-1"></i> Open Billing (Per Jam)</label>
@@ -437,6 +439,7 @@
                         <div>
                             <div class="nz-mono small text-secondary">TARIF AKTIF TERPILIH</div>
                             <div class="small text-secondary" id="modalTariffSubtitle">Open Billing &bull; Reguler</div>
+                            <span id="modalMemberDiscountBadge" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 d-none"></span>
                         </div>
                         <div class="text-end">
                             <div class="fs-5 fw-bold text-info nz-mono" id="modalTariffAmount">Rp 0 / jam</div>
@@ -454,6 +457,7 @@
         </div>
     </div>
 </div>
+@endpush
 
 <script id="billing-packages-data" type="application/json">@json($packagesByCategory)</script>
 @endsection

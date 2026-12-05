@@ -71,7 +71,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (monitorEl && monitorEl.dataset.sessionStatus === 'active') {
         const startMs = new Date(monitorEl.dataset.startTime).getTime();
         const billingType = monitorEl.dataset.billingType;
-        const hourlyRate = Number(monitorEl.dataset.hourlyRate || 0);
+        const hourlyRate = Number(
+            monitorEl.dataset.customerType === 'member'
+                ? monitorEl.dataset.memberRate
+                : monitorEl.dataset.rate
+        );
         const durationMinutes = Number(monitorEl.dataset.durationMinutes || 0);
         const packagePrice = Number(monitorEl.dataset.packagePrice || 0);
         const fnbTotal = Number(monitorEl.dataset.fnbTotal || 0);

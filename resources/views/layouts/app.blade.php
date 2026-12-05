@@ -406,5 +406,6 @@
     <script src="{{ asset('js/netzone-ui.js') }}"></script>
 
     @stack('scripts')
+    @stack('modals')
 </body>
 </html>

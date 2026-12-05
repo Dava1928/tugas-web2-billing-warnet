@@ -4,6 +4,7 @@
 @section('page-title', 'Financial Revenue & Audit Console')
 
 @section('content')
+    <div id="financial-report-page">
     @php
         $totalCompBase = $totalPcRevenue + $totalFnbRevenue;
         $pcPercentExact = $totalCompBase > 0 ? round(($totalPcRevenue / $totalCompBase) * 100, 1) : 0;
@@ -37,8 +38,8 @@
                 Analitik pendapatan billing PC &amp; kantin F&amp;B beserta audit detail seluruh transaksi lunas.
             </p>
         </div>
-        <button type="button" class="btn nz-btn-cyber px-4 py-2 fw-semibold align-self-start align-self-md-center" data-action="print-page">
-            <i class="bi bi-printer me-1"></i> Cetak / Export PDF
+        <button type="button" class="btn nz-btn-cyber px-4 py-2 fw-semibold align-self-start align-self-md-center" data-action="print">
+            <i class="bi bi-printer me-1"></i> Cetak Laporan
         </button>
     </div>
 
@@ -228,8 +229,8 @@
             <span class="nz-count-badge">{{ $totalTransactions }} Transaksi</span>
         </div>
 
-        <div class="table-responsive nz-table-console">
-            <table class="table table-hover align-middle">
+        <div class="table-responsive nz-table-console" id="financial-report-table-wrapper">
+            <table class="table table-hover align-middle" id="financial-report-table">
                 <thead>
                     <tr>
                         <th class="ps-4">Kode Invoice</th>
@@ -306,6 +307,7 @@
                 {{ $sessions->links('pagination::bootstrap-5') }}
             </div>
         @endif
+    </div>
     </div>
 @endsection
 

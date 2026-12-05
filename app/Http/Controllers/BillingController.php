@@ -6,6 +6,7 @@ use App\Models\BillingPackage;
 use App\Models\BillingSession;
 use App\Models\Computer;
 use App\Models\FnbItem;
+use App\Models\PcCategory;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,9 +35,18 @@ class BillingController extends Controller
             ->get(['id', 'name', 'email', 'phone']);
 
         $packagesByCategory = BillingPackage::query()
+            ->with('category:id,hourly_rate,member_hourly_rate')
             ->where('is_active', true)
             ->orderBy('duration_minutes')
             ->get(['id', 'pc_category_id', 'name', 'duration_minutes', 'price'])
+            ->map(fn (BillingPackage $package) => [
+                'id' => $package->id,
+                'pc_category_id' => $package->pc_category_id,
+                'name' => $package->name,
+                'duration_minutes' => $package->duration_minutes,
+                'price' => $package->price,
+                'member_price' => $package->priceForMember(),
+            ])
             ->groupBy('pc_category_id');
 
         $stats = [
@@ -90,6 +100,12 @@ class BillingController extends Controller
                 ];
             }
 
+            $category = PcCategory::query()
+                ->whereKey($computer->pc_category_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            $computer->setRelation('category', $category);
+
             if ($validated['customer_type'] === 'member') {
                 $member = User::query()
                     ->where('id', $validated['member_id'])
@@ -105,16 +121,18 @@ class BillingController extends Controller
 
                 $memberId = $member->id;
                 $customerName = $member->name;
-                $appliedHourlyRate = (int) ($computer->category->member_hourly_rate ?? $computer->category->hourly_rate);
+                $appliedHourlyRate = (int) ($category->member_hourly_rate ?? $category->hourly_rate);
             } else {
                 $memberId = null;
                 $customerName = trim((string) $validated['customer_name']);
-                $appliedHourlyRate = (int) $computer->category->hourly_rate;
+                $appliedHourlyRate = (int) $category->hourly_rate;
             }
 
             if ($validated['billing_type'] === 'package') {
                 $package = BillingPackage::query()
+                    ->with('category')
                     ->where('id', $validated['billing_package_id'])
+                    ->lockForUpdate()
                     ->first();
 
                 if (
@@ -130,7 +148,9 @@ class BillingController extends Controller
 
                 $billingPackageId = $package->id;
                 $durationMinutes = (int) $package->duration_minutes;
-                $pcTotalCost = (int) $package->price;
+                $pcTotalCost = $memberId !== null
+                    ? $package->priceForMember($category)
+                    : (int) $package->price;
             } else {
                 $billingPackageId = null;
                 $durationMinutes = 0;

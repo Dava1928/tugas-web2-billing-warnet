@@ -215,6 +215,14 @@ h1, h2, h3, h4, h5, h6,
     color: var(--nz-text-primary);
 }
 
+.modal-backdrop {
+    z-index: 1050;
+}
+
+.modal {
+    z-index: 1055;
+}
+
 [data-bs-theme="dark"] .modal-header,
 [data-bs-theme="dark"] .modal-footer {
     border-color: var(--nz-border);
@@ -2103,6 +2111,11 @@ h1, h2, h3, h4, h5, h6,
    Menetralkan tema gelap menjadi cetak putih bersih kontras tinggi
    ========================================================================== */
 
+@page nz-financial-report {
+    size: landscape;
+    margin: 10mm;
+}
+
 @media print {
     @page {
         margin: 10mm;
@@ -2243,4 +2256,56 @@ h1, h2, h3, h4, h5, h6,
         border: 1px solid #64748b !important;
         box-shadow: none !important;
     }
+
+    #financial-report-page {
+        page: nz-financial-report;
+    }
+
+    #financial-report-page .table-responsive {
+        overflow: visible !important;
+    }
+
+    #financial-report-table {
+        width: 100% !important;
+        table-layout: fixed;
+        font-size: 7.5pt;
+    }
+
+    #financial-report-table th,
+    #financial-report-table td {
+        padding: 3px 4px !important;
+        overflow-wrap: anywhere;
+        vertical-align: top;
+        white-space: normal !important;
+    }
+
+    #financial-report-table thead {
+        display: table-header-group;
+    }
+
+    #financial-report-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    #financial-report-table th:nth-child(1),
+    #financial-report-table td:nth-child(1) { width: 12%; }
+    #financial-report-table th:nth-child(2),
+    #financial-report-table td:nth-child(2) { width: 11%; }
+    #financial-report-table th:nth-child(3),
+    #financial-report-table td:nth-child(3) { width: 8%; }
+    #financial-report-table th:nth-child(4),
+    #financial-report-table td:nth-child(4) { width: 14%; }
+    #financial-report-table th:nth-child(5),
+    #financial-report-table td:nth-child(5) { width: 10%; }
+    #financial-report-table th:nth-child(6),
+    #financial-report-table td:nth-child(6) { width: 6%; }
+    #financial-report-table th:nth-child(7),
+    #financial-report-table td:nth-child(7),
+    #financial-report-table th:nth-child(8),
+    #financial-report-table td:nth-child(8),
+    #financial-report-table th:nth-child(9),
+    #financial-report-table td:nth-child(9) { width: 10%; }
+    #financial-report-table th:nth-child(10),
+    #financial-report-table td:nth-child(10) { width: 9%; }
 }

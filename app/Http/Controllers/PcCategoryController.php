@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePcCategoryRequest;
 use App\Http\Requests\UpdatePcCategoryRequest;
 use App\Models\PcCategory;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -40,7 +42,43 @@ class PcCategoryController extends Controller
 
     public function update(UpdatePcCategoryRequest $request, PcCategory $pcCategory): RedirectResponse
     {
-        $pcCategory->update($request->validated());
+        $validated = $request->validated();
+
+        DB::transaction(function () use ($validated, $pcCategory) {
+            $lockedCategory = PcCategory::query()
+                ->whereKey($pcCategory->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $regularRateChanged = (int) $validated['hourly_rate'] !== (int) $lockedCategory->hourly_rate;
+            $memberRateProvided = array_key_exists('member_hourly_rate', $validated);
+            $newMemberRate = $memberRateProvided
+                ? (int) $validated['member_hourly_rate']
+                : null;
+            $currentMemberRate = $lockedCategory->member_hourly_rate === null
+                ? null
+                : (int) $lockedCategory->member_hourly_rate;
+            $memberRateChanged = $memberRateProvided && $newMemberRate !== $currentMemberRate;
+
+            if (
+                ($regularRateChanged || $memberRateChanged)
+                && $lockedCategory->computers()->whereHas('activeSession')->exists()
+            ) {
+                $errors = [];
+
+                if ($regularRateChanged) {
+                    $errors['hourly_rate'] = 'Tarif tidak dapat diubah selama kategori ini masih memiliki sesi aktif.';
+                }
+
+                if ($memberRateChanged) {
+                    $errors['member_hourly_rate'] = 'Tarif tidak dapat diubah selama kategori ini masih memiliki sesi aktif.';
+                }
+
+                throw ValidationException::withMessages($errors);
+            }
+
+            $lockedCategory->update($validated);
+        });
 
         return redirect()
             ->route('pc-categories.index')
