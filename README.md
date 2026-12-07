@@ -2,6 +2,25 @@
 
 **Projek Akhir Pemrograman Web 2 — S1 Teknik Informatika, Universitas Pamulang**
 
+> [!NOTE]
+> ## 🧠 Arsitektur Pengembang & Transparansi Asisten AI
+> Seluruh konsep sistem, analisis kebutuhan operasional warnet, perancangan alur bisnis, desain skema basis data, serta visi antarmuka pada proyek **NETZONE BILLING** merupakan hasil pemikiran dan rancangan penuh dari pengembang utama. Dalam proses pengerjaannya, perangkat Kecerdasan Buatan (**GitHub Copilot di VS Code**, **Antigravity**, dan **Google Gemini**) dimanfaatkan secara terukur sebagai **asisten teknis** untuk mempercepat penulisan sintaks, *debugging*, dan penyusunan dokumentasi.
+>
+> Berikut adalah pembagian peran secara rinci antara keputusan arsitektural pengembang dan bantuan masing-masing asisten AI:
+>
+> | Aspek Pengembangan | Keputusan & Rancangan Pengembang (*Lead Architect*) | Bantuan Perangkat AI sebagai *Assistant* |
+> | :--- | :--- | :--- |
+> | **Konsep & Logika Bisnis** | Merumuskan masalah utama operasional warnet, menetapkan aturan diferensiasi tarif (*Reguler* vs *Member*), skema *Open Billing* vs *Paket*, serta integrasi tagihan kantin F&B ke sesi aktif. | **Google Gemini:** Menjadi rekan diskusi (*sparring partner*) untuk memvalidasi *edge cases* perhitungan durasi dan skenario transaksi. |
+> | **Perancangan Basis Data** | Menentukan struktur 7 tabel relasional (`billing_warnet`), kardinalitas antar-entitas, serta aturan *constraint* data. | **Google Gemini & Antigravity:** Membantu penulisan sintaks *migration* Laravel dan penyusunan *idempotent seeder* agar data demo konsisten saat diuji. |
+> | **Pengembangan *Backend*** | Merancang arsitektur MVC, pembagian *middleware* 3 *role* (`Admin`, `Operator`, `Member`), serta alur *controller* dari login hingga *checkout*. | **GitHub Copilot (VS Code) & Antigravity:** Membantu *inline autocomplete* kode PHP/Laravel, serta referensi implementasi transaksi atomik (`DB::transaction` & `lockForUpdate`) untuk mencegah selisih stok F&B. |
+> | **Desain Antarmuka (*UI/UX*)** | Menentukan konsep visual *Arena Telemetry* (tema gelap untuk kenyamanan layar kasir), tata letak *Floor Map*, dan struktur informasi pada struk maupun laporan. | **GitHub Copilot (VS Code) & Antigravity:** Mempercepat penulisan kelas utilitas **Bootstrap 5.3.3**, aturan `@media print` agar hemat tinta saat dicetak, serta skrip *Vanilla JS* untuk pembaruan argometer *real-time*. |
+> | **Pengujian & Dokumentasi** | Melakukan seluruh uji coba skenario transaksi secara lokal, memastikan keamanan repositori GitHub, dan menyusun alur demonstrasi aplikasi. | **Antigravity & Google Gemini:** Membantu analisis pesan galat (*debugging*), pembersihan file pengembangan, serta perapian struktur dokumen `README.md` dan laporan akhir. |
+>
+> **Pernyataan Kepemilikan & Penguasaan Kode:**  
+> Setiap baris kode dan struktur basis data dalam repositori ini berada di bawah kendali penuh pengembang. Seluruh saran teknis dari **GitHub Copilot**, **Antigravity**, maupun **Google Gemini** telah dikurasi, disesuaikan dengan arsitektur aplikasi, diuji secara menyeluruh, dan dikuasai sepenuhnya oleh pengembang untuk dipertanggungjawabkan dalam sesi demonstrasi proyek.
+
+---
+
 [![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
